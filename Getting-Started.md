@@ -4,39 +4,41 @@ The DyMonD framework can either be run one machine or distributed over two machi
 
 # Requirements
 - OS: The DyMonD framework is meant to be run on Linux machines.
-- Protobuf: One of the methods of communication used between the sniffing tool and the controller is by using [Google Protocol Buffers](https://developers.google.com/protocol-buffers). Protobuf 3.x for C++ and Python should be installed on all machines running DyMonD from the [release page](https://github.com/protocolbuffers/protobuf/releases) (alternatively, the `protobuf-all-3.*` release can be installed).
+- Protobuf: One of the methods of communication used between the sniffing tool and the controller is by using [Google Protocol Buffers](https://developers.google.com/protocol-buffers). On all machines running DyMonD, Protobuf 3.x for C++ and Python should be installed from the [release page](https://github.com/protocolbuffers/protobuf/releases) (note that the `protobuf-all-3.*` release can be installed instead of the individual `protobuf-cpp-3.*` and `protobuf-python-3.*` releases).
 - C++: The sniffer tool is compiled using g++ with the following external libraries:
-    - `[pcap](https://askubuntu.com/questions/347788/how-can-i-install-libpcap-header-files-on-ubuntu-12-04) (likely already installed)`
-    - `[boost](https://stackoverflow.com/questions/12578499/how-to-install-boost-on-ubuntu) (boost_filesystem and boost_system needed)`
-    - `[pthread](https://askubuntu.com/questions/453860/unable-to-locate-package-pthread) (likely already installed)`
-    - `[protobuf](https://github.com/protocolbuffers/protobuf/tree/master/src)`
+    - [`pcap`](https://askubuntu.com/questions/347788/how-can-i-install-libpcap-header-files-on-ubuntu-12-04) (likely already installed)
+    - [`boost`](https://stackoverflow.com/questions/12578499/how-to-install-boost-on-ubuntu) (boost_filesystem and boost_system needed)
+    - [`pthread`](https://askubuntu.com/questions/453860/unable-to-locate-package-pthread) (likely already installed)
+    - [`protobuf`](https://github.com/protocolbuffers/protobuf/tree/master/src)
 - Python: The controller requires Python version 3.5.2 or higher as well as `protobuf` from PyPI
 
 # Run DyMonD with Controller
-The primary way to run DyMonD is by using all three components. The controller tells the sniffer to read packets from a capture file or to sniff a live application, the results are reported to the controller where the data is analyzed, and then it is sent to the visualization tool to produce the call graph. Below are the step-by-step procedures for running the sniffer in the two different modes.
+The primary way to run DyMonD is by using all three components. The controller tells the sniffer to run in one of two modes: file mode (i.e. read packets from a capture file) or interface mode (i.e. sniff a live application using network interfaces). The results are reported to the controller where the data is analyzed, and then it is sent to the visualization tool to produce the call graph. Below are the step-by-step procedures for running the sniffer in the two different modes.
 
 ## Capture from File
-1. Open two `DyMonD` repository in two shell windows.
+1. Open the `DyMonD` repository in two shell windows.
 2. If this is the first time the tool is being run, create a folder called `captures` in the root of the repository on the machine where the sniffer is to be run. Ensure that the capture (`*.pcap`) file to be sniffed is located within this folder.
 3. In the first shell, compile and run the sniffer with:
     
-    ./sniffer.sh \[-t SECONDS\]
+    ```./sniffer.sh [-t SECONDS]```
+    
+    The `-t` flag is used to indicate how long the sniffer will sniff (defaults to 30 seconds).
 
-The `-t` flag is used to indicate how long the sniffer will sniff (defaults to 30 seconds).
+    Note: For subsequent runs, if no changes are made to the source code and no recompilation is needed, the sniffer can be run with:
 
-Note: For subsequent runs, if no changes are made to the source code and no recompilation is needed, the sniffer can be run with:
-
-    ./sniffer \[-t SECONDS\]
+    ```
+    ./sniffer [-t SECONDS]
+    ```
 
 4. In the second shell, run the controller script with:
 
-    python3 script.py -f FILE \[-H HOST\] \[-l \[LOG\]\] \[-o OUTPUT\]
+    ```python3 script.py -f FILE [-H HOST] [-l [LOG]] [-o OUTPUT]```
 
-Replace `FILE` with the name of the capture file, including the file extension. If the sniffer is running on a different machine than the controller, specify the address of the sniffer host, else omit this argument. If running in log mode as opposed to TCP mode (read more about this in the [Architecture](Architecture) section), use the `-l` flag and optionally specify the name of the log file (uses `log.txt` if no argument is specified). To indicate a specific name of the output file, use the `-o` option with an argument of the form `*.json` (defaults to `out.json` if option is not used).
+    Replace `FILE` with the name of the capture file, including the file extension. If the sniffer is running on a different machine than the controller, specify the address of the sniffer host, else omit this argument. If running in log mode as opposed to TCP mode (read more about this in the [Architecture](Architecture) section), use the `-l` flag and optionally specify the name of the log file (uses `log.txt` if no argument is specified). To indicate a specific name of the output file, use the `-o` option with an argument of the form `*.json` (defaults to `out.json` if option is not used).
 
-Note: For more details on the available optional arguments for the controller, run:
+    Note: For more details on the available optional arguments for the controller, run:
 
-    python3 script.py -h
+    ```python3 script.py -h```
 
 5. Use the generated output file as input to the visualization tool to see the call graph. See the [Generate Call Graph](Getting-Started#Generate-Call-Graph) section for more details.
 
