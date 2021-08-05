@@ -1,1 +1,3 @@
-Welcome to the DyMonD wiki!
+The DyMonD framework is designed to easily monitor the health of an application, which may be distributed over several components and services. In order to accomplish this, the framework has a sniffer components which detects packets used to communicate between the various components of the application being monitored. It then analyzes the data to determine useful information, most notably a call graph displaying how all the components in the application are connected.
+
+Use the side bar to navigate this wiki to learn how to use this framework can be used and how it is built.
