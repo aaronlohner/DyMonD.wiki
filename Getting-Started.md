@@ -63,7 +63,7 @@ setup is being used, first run the following command (it may be necessary to cha
     python3 script.py -h
     ```
 
-5. Use the generated output file as input to the visualization tool to see the call graph. See the [Generate Call Graph](Getting-Started#Generate-Call-Graph) section for more details.
+5. Use the generated output file (located in the `json` folder on the machine running the controller) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including the source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE).
 
 ## Capture from Live Application
 The instructions below indicate how to run DyMonD while monitoring an application distributed over several Docker containers. In this type of setup, an additional container is typically used to run a workload for the application to have internal traffic that will be detected by DyMonD. Applications that have been used with DyMonD include the [YCSB](https://github.com/brianfrankcooper/YCSB/wiki) tool, the [TeaStore](https://github.com/DescartesResearch/TeaStore/wiki) microservice, and the [Sock Shop](https://microservices-demo.github.io/docs/index.html) microservice.
@@ -82,7 +82,7 @@ The setup for these different third-party applications and workloads is not desc
     [[https://github.com/a-a-lohn/DyMonD/blob/main/images/grab_interface.png]]
 
 
-    The output should be two interfaces: the loopback interface a second interface written in the format of `<STRING>@<LETTERS><NUMBER>`, as seen in the red box. The run the command:
+    The output should be two interfaces: the loopback interface a second interface written in the format of `<STRING>@<LETTERS><NUMBER>`, as seen in the red box. Then run the command:
 
     ```
     ip a|grep ^<NUMBER>
@@ -147,13 +147,19 @@ setup is being used, first run the following command (it may be necessary to cha
     python3 script.py -h
     ```
 
-5. Use the generated output file as input to the visualization tool to see the call graph. See the [Generate Call Graph](Getting-Started#Generate-Call-Graph) section for more details.
+6. Use the generated output file (located in the `json` folder on the machine running the controller) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including the source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE).
 
 # Run DyMonD as Standalone
-- can still capture from file / run live
-Run the bash script `sniffer.sh` with desired options to compile and run the sniffer. Once compiled, future runs can be made on the executable `sniffer` instead, with the ability to use the same options.
+Standalone mode runs the sniffer on its own, without the controller. This mode does not include a distributed setup nor does it produce a json file that can be used for the visualization tool to generate a call graph. It is still possible to capture from either a file or a live application. However, without the controller, for live application captures the sniffer will only monitor network traffic on the inputted starting interface.
 
-The sniffer program will sniff the given interface/file, produces the `logs/log.txt` and `flows/flows.csv` files and ends.
+To run DyMonD in standalone mode, compile and run the sniffer with:
 
-# Generate Call Graph
-Further information about the visualization tool that generates the call graph, including the source code, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE).
+```
+./sniffer.sh (-f FILE | -i INTERFACE)
+```
+
+If capturing from file, replace `FILE` with the name of the capture file, including the file extension.
+
+If capturing from live application, replace `INTERFACE` with the name of the starting interface.
+
+The sniffer will sniff the given interface/file for 30 seconds and produce a file called `logs/log.txt`.
