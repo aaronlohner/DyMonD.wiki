@@ -2,8 +2,10 @@
 
 1. **[Getting Started](Getting-Started)**
     1. [Requirements](Getting-Started#Requirements)
-    2. [Run DyMonD with Controller](Getting-Started#Run-Full-DyMonD-framework)
-    3. [Run DyMonD as Standalone](Getting-Started#Run-DyMonD-as-Standalone)
+    2. [Run Full DyMonD Framework](Getting-Started#Run-Full-DyMonD-Framework)
+        1. [Capture from Live Application](Getting-Started#Capture-from-Live-Application)
+        2. [Capture from File](Getting-Started#Capture-from-File)
+    3. [Run DyMonD Sniffer as Standalone](Getting-Started#Run-DyMonD-Sniffer-as-Standalone)
 2. **[Architecture](Architecture)**
     1. [Capture from Live Application](Architecture#Capture-from-Live-Application)
     2. [Capture from File](Architecture#Capture-from-File)

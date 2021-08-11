@@ -13,7 +13,7 @@ The DyMonD framework can either be run on one machine or distributed over two ma
     - [`pthread`](https://askubuntu.com/questions/453860/unable-to-locate-package-pthread) (likely already installed)
 - **Python:** The controller requires Python version 3.5.2 or higher as well as [`protobuf`](https://pypi.org/project/protobuf/) from PyPI
 
-# Run Full DyMonD framework
+# Run Full DyMonD Framework
 The main way to run DyMonD is by using all three of its components: the sniffer, the controller and the visualization tool. The framework can then be used to sniff either a live application or a capture file. Below are step-by-step procedures for running the framework in these two different cases. To run the DyMonD in a distributed setup, note the **boldface text** in the steps.
 
 ## Capture from Live Application
@@ -163,7 +163,7 @@ setup is being used, first run the following command (it may be necessary to cha
 
 5. Use the generated output file (located in the `json` folder **on the machine running the controller**) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including its source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE)
 
-# Run DyMonD as Standalone
+# Run DyMonD Sniffer as Standalone
 The standalone setup runs the sniffer on its own, without the controller. It does not produce a JSON file that can be used for the visualization tool to generate a call graph. In standalone, it is still possible to capture from either a live application or a file. However, without the controller, the sniffer will only monitor network traffic on a single component for a live application capture.
 
 To run DyMonD in the standalone setup, compile and run the sniffer with:
