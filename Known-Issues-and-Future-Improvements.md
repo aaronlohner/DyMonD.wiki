@@ -1,25 +1,49 @@
-Rough notes:
+This page summarizes some known issues with the current version of the DyMonD framework, as well as areas for future improvements.
 
-- int-ip dict
-- sniffer running time
-- sniffer options
-- gateway interface issue
-- protobuf-tensorflow
+# Known Issues
+## Sniffer Running Time
+Currently, the `-t` optional argument to the sniffer script allows the user to specify a length of time for the sniffer to remain on one component (during live application sniffing) or to read a capture file. This leads to two potential issues:
 
-- goal to have sniffer run continously
-- ui for controller, also running continuously
-- automatic call graph generation for visualization tool
+1.  When capturing from a live application, different components will exchange packets at differing rates. By specifying a small length of time for all components, the sniffer may not pick up enough packets necessary to create the full call graph of the monitored application. If the specified time is too long, the workload may terminate before the sniffer visits every component.
+
+2. When capturing from a file, the user should specify the sniffing time in accordance with the number of packets in the file. If the time specified is too short, the sniffer may stop reading before it reaches the end of the file.
+
+Futhermore, it is not possible for the user to specify more than one argument to the sniffer script. This means that when running the sniffer as standalone, the sniffer will always use the default sniffing time of 30 seconds.
+
+## Minimum Packet Threshold
+In order for the service detector module in the DyMonD agent to function properly, communication flows are only recorded if the sniffer is able to detect at least 100 packets from some source IP address and port being transmitted to destination IP address and port. If fewer than 100 packets are detected, then such a flow between components is discarded. This may lead to an incomplete call graph if the application being monitored tends to communicate among the same components using many different ports, or if the sniffer does not stay on a component long enough to collect 100 these packets.
+
+## External Components Detected by the Sniffer
+Occasionally when monitoring a live application, the sniffer may pick up sufficient packets between an application component and another component that is not part of the application, such as DNS traffic. In this case, the sniffer will eventually terminate with an error indicating that an IP does not have a corresponding network interface as specified by the interface dictionary. To avoid such an error, the offending IP must be explicitly avoided through hard coding in the controller's next hop extractor module.
+
+## Protobuf-Tensorflow Integration Conflicts
+Without the service detector module in the DyMonD agent, the agent can pass communication flows to the controller using [Google Protocol Buffers](https://developers.google.com/protocol-buffers) (i.e. Protobuf) over TCP. However, the service detector module uses [TensorFlow](https://www.tensorflow.org/), which in itself requires the use of Protobuf and conflicts with the mentioned method of communication. A commented out version of the code exists in the framework for Protobuf communication to be used (including a different bash script for compilation of the sniffer), but currently the flows are transmitted from the agent to controller with strings. The controller still uses a Protobuf data structure to organize the incoming flows from the agent. If Protobuf is implemented in the framework in the future, an added requirement would be to install Protobuf for C++ from the [Protobuf release page](https://github.com/protocolbuffers/protobuf/releases).
+
+# Future Improvements
+## UI
+Instead of running the agent and controller for the framework from the command line, a UI will make user interaction with DyMonD more intuitive. None of the framework's components will be run from the command line.
+
+## Multiple Agents on Distributed Application
+Instead of a single agent sniffing all the components of an application all on a single machine, multiple agents will be able to sniff components of a monitored application in a distributed setting and in parallel. The controller will be multithreaded to be able to collect flows and be in constant communication with the agents.
+
+## Continous Processes
+The controller will not only start when activated, but rather be constantly running and waiting for the user to use the framework from the UI. This also means that the controller and agent will not terminate once agents are finished sniffing, but rather wait for further user input.
+
+## Replace Interface Dictionary with Flow Detector Module
+The controller relies on a user-defined text file that is used to create a dictionary for mapping network interfaces to IP addresses. This is because the flow detector module, which can obtain the network interface of a component from its IP address, is not yet implemented. The network interface is necessary for the sniffer to monitor a component in the application.
+
+## Automatic Updates to Call Graph
+The call graph will be updated on the UI continously, throughout the sniffing process. Also, the user will not have to manually input the controller-generated JSON file into the visualization tool; the visualization will be rendered automatically.
 
 # Eventual DyMonD Architecture
-
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/eventual-architecture.png]]
 
 In its full form, the DyMonD framework will feature a user interface that accepts as input the IP address of the first component in the application to be monitored. This IP will initially be passed to one of several DyMonD agents (only one agent is shown in the diagram as a simplification) via the DyMonD controller. Each agent consists of four modules that are used to ultimately produce a record of communication flows. These flows are detected from packet traffic circulating among the various components of the monitored application. The flows are sent back to the controller, which determines the next IP address to send to the agent and updates the call graph on the UI. This process continues until there are no new IPs detected from the application (or if the user had set a defined time limit for sniffing) and the call graph ceases to be updated.
 
-There are a few elements of the [current architecture](Architecture#Capture-from-Live-Application) that differ from this eventual design. To begin with, there is no UI for the user to input the entry IP or to see an updated call graph. Instead, the Webvowl visualization tool currently displays the final call graph after a set length of time. In addition, the flow detector module is not yet implemented as a module in the DyMonD agent, forcing the process of determining network interfaces from IPs to be done in the controller with the help of a user-made dictionary. The sequence diagram below highlights some more differences from the current plan.
+There are a few elements of the [current architecture](Architecture#Capture-from-Live-Application) for capturing from a live application that differ from this eventual design. To begin with, there is no UI for the user to input the entry IP or to see an updated call graph. Instead, the Webvowl visualization tool currently displays the final call graph. In addition, the flow detector module is not yet implemented as a module in the DyMonD agent, forcing the process of determining network interfaces from IPs to be done in the controller with the help of a user-made dictionary. The sequence diagram below highlights some more differences from the current implementation.
 
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/eventual-sequence.png]]
 
 As illustrated in this sequence diagram, the controller and agent components are constantly running. The next hop IP is only sent to the agent if one exists, else it is not sent. The loop is broken if/when the user-specified run-time for the controller expires and a final call graph is produced.
 
-For now, the controller only runs from the point when the user starts it up with an IP input and until the JSON file is produced. The agent may be running for an indefinite length of time before the controller is started, but will eventually be terminated by the controller. Only one call graph is produced in the current version of DyMonD and is represented in the Webvowl tool, rather than being constantly updated. Finally, because the Webvowl tool requires the JSON file that is produced by the controller, these two components must be running on the same machine, allowing for up to two machines in a distributed setup instead of the eventual three.
+For now, the controller must be started by the user with an IP input and only stays running until a JSON file is produced. Also, the agent may be running for an indefinite length of time before the controller is started, but is eventually be terminated by the controller. Only one call graph is produced in the current version of DyMonD and is represented in the Webvowl tool, rather than being constantly updated. Finally, because the Webvowl tool requires the JSON file that is produced by the controller, these two components must be running on the same machine, allowing for up to two machines in a distributed setup instead of the eventual three.

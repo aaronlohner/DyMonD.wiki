@@ -11,3 +11,6 @@
     2. [Capture from File](Architecture#Capture-from-File)
     3. [Standalone](Architecture#Capture-from-File)
 3. **[Issues and Improvements](Known-Issues-and-Future-Improvements)**
+    1. [Known Issues](Issues-and-Improvements#Known-Issues)
+    2. [Future Improvements](Issues-and-Improvements#Future-Improvements)
+    3. [Eventual DyMonD Architecture](Issues-and-Improvements#Eventual-DyMonD-Architecture)
