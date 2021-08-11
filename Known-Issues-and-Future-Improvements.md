@@ -4,6 +4,7 @@ Rough notes:
 - sniffer running time
 - sniffer options
 - gateway interface issue
+- protobuf-tensorflow
 
 - goal to have sniffer run continously
 - ui for controller, also running continuously

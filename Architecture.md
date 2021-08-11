@@ -1,4 +1,4 @@
-Running the DyMonD framework in different modes causes it to behave in significantly different ways (see the [Getting Started](Getting-Started) section for more details). Consequently, it is easiest to understand how these different modes work through different diagrams. The diagrams in the [Capture from Live Application](Architecture#Capture-from-Live-Application) section illustrate the primary mode for DyMonD's functionality most ressemble the diagrams for its eventual architecture (see the [Eventual DyMonD Architecture](Known-Issues-and-Future-Improvements#Eventual-DyMonD-Architecture) for reference).
+Running the DyMonD framework in different with different settings causes it to behave in significantly different ways (see the [Getting Started](Getting-Started) section for more details). Consequently, it is easiest to understand how these different setups work through different diagrams. The diagrams in the [Capture from Live Application](Architecture#Capture-from-Live-Application) section most ressemble the diagrams for the framework's eventual architecture (see the [Eventual DyMonD Architecture](Known-Issues-and-Future-Improvements#Eventual-DyMonD-Architecture) for reference).
 
 Note the following items about the black box architectural diagrams:
 
@@ -41,7 +41,7 @@ Regarding the diagrams above, there are two differences that arise if the framew
 
 ## Standalone
 
-Standalone mode only uses the sniffer as the DyMonD agent and produces a log of communication flows. It can read packets from a capture file or pick up packets for a network interface in a live application.
+The standalone setup only uses the sniffer as the DyMonD agent and produces a log of communication flows. It can read packets from a capture file or pick up packets for a network interface in a live application.
 
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/standalone-architecture.png]]
 
