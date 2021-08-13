@@ -34,15 +34,15 @@ These notes are not directly related to the DyMonD framework, but may still be h
         java -jar httploadgenerator.jar loadgenerator
         ```
 
-    - The the second shell, run the director (the IP address corresponds to that of the generator and may need to be replaced if the Docker container was restarted):
+    - In the second shell, run the director (the IP address corresponds to that of the generator and may need to be replaced if the Docker container was restarted):
     
     ```
     java -jar httploadgenerator.jar director -s 172.26.0.9 -a ./low.csv -l ./teastore_browse.lua -t 2
     ```
 
-        - Must run this command in a directory which contains `low.csv` and `teastore_browse.lua` (may need to the change IP address in `teastore_browse.lua` if webui Docker container was restarted).
-        - Workload runtime can be lengthened by duplicating the records in `low.csv`.
-        - `-t`: specifies how many client threads to spawn
+    - Must run this command in a directory which contains `low.csv` and `teastore_browse.lua` (may need to the change IP address in `teastore_browse.lua` if webui Docker container was restarted).
+    - Workload runtime can be lengthened by duplicating the records in `low.csv`.
+    - `-t`: specifies how many client threads to spawn
 
 ## SockShop Workload
 - Setup on `node-02`.
