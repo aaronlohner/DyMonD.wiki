@@ -14,4 +14,4 @@
     1. [Known Issues](Known-Issues-and-Future-Improvements#Known-Issues)
     2. [Future Improvements](Known-Issues-and-Future-Improvements#Future-Improvements)
     3. [Eventual DyMonD Architecture](Known-Issues-and-Future-Improvements#Eventual-DyMonD-Architecture)
-4. [Additional Notes](Additional-Notes)
+4. **[Additional Notes](Additional-Notes)**
