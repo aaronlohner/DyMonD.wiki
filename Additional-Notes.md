@@ -1,7 +1,7 @@
 These notes are not directly related to the DyMonD framework, but may still be helpful when running certain workloads on the McGill University nodes.
 
 ## YCSB Workload
-- Setup on the `compute-04`.
+- Setup on `compute-04`.
 - Must always clear Memcache before each run of the workload using the following commands (the IP address corresponds to that of the Memcache and may need to be replaced if the Docker container was restarted):
 
     ```
@@ -45,6 +45,7 @@ These notes are not directly related to the DyMonD framework, but may still be h
         - `-t`: specifies how many client threads to spawn
 
 ## SockShop Workload
+- Setup on `node-02`.
 - To start up workload containers:
     
     ```
@@ -67,7 +68,7 @@ These notes are not directly related to the DyMonD framework, but may still be h
 - To monitor packets for a specific interface:
 
     ```
-    sudo tcpdump -i <interface> -w <filename.pcap>
+    sudo tcpdump -i <interface> -w <output.pcap>
     ```
 
     - If using this command to compare with packets detected by sniffer, be sure to only allow it to run for the same duration as the sniffer on the specified network interface.
