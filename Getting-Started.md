@@ -2,7 +2,7 @@
 - Include additional requirements for deep learning model
 
 
-The DyMonD framework can either be run on one machine or distributed over two machines: one for sniffing and one for both the controller (i.e. `script.py`) and the visualization tool (see the wiki section on [Architecture](Architecture) for more details). For every machine intended to run a component of the framework, clone this repository and ensure that the requirements below are respected.
+The DyMonD framework can either be run on one machine or distributed over two machines: one for the sniffer (i.e. `sniffer_MT_URLS.cpp`) and one for both the controller (i.e. `script.py`) and the visualization tool (see the wiki section on [Architecture](Architecture) for more details). For every machine intended to run a component of the framework, clone this repository and ensure that the requirements below are respected.
 
 # Requirements
 - **OS:** The DyMonD framework is meant to be run on Linux machines.
@@ -11,17 +11,17 @@ The DyMonD framework can either be run on one machine or distributed over two ma
     - [`pcap`](https://askubuntu.com/questions/347788/how-can-i-install-libpcap-header-files-on-ubuntu-12-04) (likely already installed)
     - [`boost`](https://stackoverflow.com/questions/12578499/how-to-install-boost-on-ubuntu) (`boost_filesystem` and `boost_system` needed)
     - [`pthread`](https://askubuntu.com/questions/453860/unable-to-locate-package-pthread) (likely already installed)
-- **Python:** The controller requires Python version 3.5.2 or higher as well as [`protobuf`](https://pypi.org/project/protobuf/) from PyPI
+- **Python:** The controller requires Python version 3.5.2 or higher as well as [`protobuf`](https://pypi.org/project/protobuf/) from PyPI.
 
 # Run Full DyMonD Framework
-The main way to run DyMonD is by using all three of its components: the sniffer, the controller and the visualization tool. The framework can then be used to sniff either a live application or a capture file. Below are step-by-step procedures for running the framework in these two different cases. To run the DyMonD in a distributed setup, note the **boldface text** in the steps.
+The main way to run DyMonD is by using all three of its components: the sniffer, the controller and the visualization tool. The framework can then be used to sniff either a live application or a capture file. Below are step-by-step procedures for running the framework in these two different cases. To use DyMonD in a distributed setup, note the **boldface text** in the steps.
 
 ## Capture from Live Application
 The instructions in this section indicate how to run DyMonD while monitoring an application distributed over several Docker containers. In this type of setup, (an) additional container(s) is/are typically used to run a workload so that the application has internal traffic to be detected by DyMonD. Applications that have been tested with the DyMonD framework include the [YCSB](https://github.com/brianfrankcooper/YCSB/wiki) tool, the [TeaStore](https://github.com/DescartesResearch/TeaStore/wiki) microservice, and the [Sock Shop](https://microservices-demo.github.io/docs/index.html) microservice. The setups for these different third-party applications and workloads are not described in these docs.
 
 1. Open the `DyMonD` repository in two shell windows. The first shell will be used to run the sniffer and the second shell will run the controller. **The two shells do not need to be on the same machine**. Also open as many additional shells as needed to run the third-party application and workload on the same machine as the sniffer.
 
-2. Ensure the `InterfacesX.txt` file (where `X` can be either 1, 2 or 3) is up to date with the correct interface-to-IP mapping for each component in the application to be monitored (this is meant to be a temporary requirement — read more about this [here](Known-Issues-and-Future-Improvements#Replace-Interface-Dictionary-with-Flow-Detector-Module)). Also ensure this file is in the correct format, with each line in the form `<interface> <IP> [<tag> ...]` (only the interface and IP are mandatory), and with no repeated IP addresses. To do this, conduct the following steps using any shell window which has access to the third-party application:
+2. Ensure the `InterfacesX.txt` file (where `X` can be either 1, 2 or 3) is up to date with the correct interface-to-IP mapping for each component in the application to be monitored (this is meant to be a temporary requirement—read more about this [here](Known-Issues-and-Future-Improvements#Replace-Interface-Dictionary-with-Flow-Detector-Module)). Also ensure this file is in the correct format, with each line in the form `INTERFACE IP [tag ...]` (only `INTERFACE` and `IP` are mandatory), and with no repeated IP addresses. To do this, conduct the following steps using any shell window which has access to the third-party application:
 
     1. Display the names of the running Docker containers in the application with:
 
@@ -56,7 +56,7 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
 
             The portion surrounded by the red box corresponds to the name of the network interface for the container.
 
-        3. Ensure the `InterfacesX.txt` file contains one line with both the network interface and IP address found above. If the IP address is already present on a line with a different interface, replace the present interface with the one found above.
+        3. Ensure the `InterfacesX.txt` file contains one line with both the network interface and IP address found above. If the newly found IP address is already present on a line with a different interface, replace the interface with the one found above.
 
 3. In the first shell, compile and run the sniffer by running the command:
     
@@ -164,7 +164,7 @@ setup is being used, first run the following command (it may be necessary to cha
 5. Use the generated output file (located in the `json` folder **on the machine running the controller**) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including its source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE)
 
 # Run DyMonD Sniffer as Standalone
-The standalone setup runs the sniffer on its own, without the controller. It does not produce a JSON file that can be used for the visualization tool to generate a call graph. In standalone, it is still possible to capture from either a live application or a file. However, without the controller, the sniffer will only monitor network traffic on a single component for a live application capture.
+The standalone setup runs the sniffer on its own, without the controller. It does not produce a JSON file that can be used for the visualization tool to generate a call graph. In standalone, it is still possible to capture from either a live application or a file. However, without the controller, the sniffer will only monitor network traffic on a single component during live application capture.
 
 To run DyMonD in the standalone setup, compile and run the sniffer with:
 
@@ -174,7 +174,7 @@ To run DyMonD in the standalone setup, compile and run the sniffer with:
 
 If capturing from a file, replace `FILE` with the name of the capture file, including the file extension.
 
-If capturing from a live application, replace `INTERFACE` with the name of the starting interface. To determine how to obtain the name of the starting interface, see steps 2.ii.a-b of the [Capture from Live Application](Getting-Started#Capture-from-Live-Application) section.
+If capturing from a live application, replace `INTERFACE` with the name of the interface of the component to be monitored. To determine how to obtain the name of an interface for a Docker container, see steps 2.ii.a-b of the [Capture from Live Application](Getting-Started#Capture-from-Live-Application) section.
 
 Note 1: Before running the above command, it may be necessary to change permission settings of the sniffer bash script with:
 
