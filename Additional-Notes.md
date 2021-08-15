@@ -61,6 +61,11 @@ These notes are not directly related to the DyMonD framework, but may still be h
     - `-r`: specify number of requests (increase this value to increase workload runtime).
     - `-c`: specify number of clients to be spawned (decrease this value to increase workload runtime).
 
+## `sniffer_no_model.cpp`
+`sniffer_no_model.cpp` sends a string to the controller over TCP (in addition to the regular flow information). The string is written to a file called `model_string.txt` in the `logs` folder by the controller. If sniffing a live application, the file will separate the strings obtained from each component with newlines and the words "Next flow".
+
+To use this mode, `sniffer_no_model.sh` must be used to compile the sniffer instead. Also, `script.py` must be run with the `-t` flag (and this flag should *only* be used when running the `sniffer_no_model.cpp` executable).
+
 ## Miscellaneous
 - LAN addresses for McGill nodes (the address of the node running the sniffer should be specified by the controller using the `-H` option in a distributed setup):
     - `node-02`: 10.0.1.22
