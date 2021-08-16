@@ -1,4 +1,4 @@
-Welcome to the *DyMonD* wiki. This wiki should be used as a guide to understand and run the DyMonD framework.
+Welcome to the DyMonD wiki. This wiki should be used as a guide to understand and run the DyMonD framework.
 
 DyMonD is designed to easily monitor the health of an application, which may be distributed over several components. In order to accomplish this, the framework has a sniffer component which detects packets that are transmitted between the various components of the application being monitored. Packet data is sent from the sniffer to the controller which collects and analyzes the information. Finally, a call graph is produced to show how all the components in the application are connected.
 
