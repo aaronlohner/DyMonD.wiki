@@ -83,3 +83,4 @@ To use this mode, `sniffer_no_model.sh` must be used to compile the sniffer inst
     ```
     sudo docker inspect CONTAINER_ID | grep "IP" | head -n30
     ```
+- Switch image in eventual architecture diagram source: https://www.pngegg.com/en/png-ezxew

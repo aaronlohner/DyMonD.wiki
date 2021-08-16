@@ -23,7 +23,7 @@ Below is a diagram that shows the communications which take place when the frame
 
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/file-architecture.png]]
 
-The only difference from the previous architectural diagram is the omission of the next hop extractor: since there is no application being monitored, the agent simply reads the capture file and there is no need for the hop extractpr module.
+The user inputs the name of the capture file to be sniffed. Other than that, the only difference from the previous architectural diagram is the omission of the next hop extractor: since there is no application being monitored, the agent simply reads the capture file and there is no need for the hop extractpr module.
 
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/file-sequence.png]]
 
@@ -37,7 +37,7 @@ Regarding all the diagrams above, there are two differences that arise if the Dy
 2. The **colours** of the different components must be disregarded, since all components must run on one machine.
 
 ## Standalone
-The standalone setup only uses the sniffer and produces a log of communication flows. It can read packets from a capture file or pick up packets for a network interface in a live application.
+The standalone setup only uses the sniffer and produces a log of communication flows called `log.txt` in the `logs` folder. It can read packets from a capture file or pick up packets for a network interface in a live application.
 
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/standalone-architecture.png]]
 
