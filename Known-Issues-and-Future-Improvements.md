@@ -1,6 +1,22 @@
 This page summarizes some known issues with the current version of the DyMonD framework and includes some plans for future improvements, including the eventual architecture of the framework.
 
 # Known Issues
+### Deserialization Error in Distributed Setup
+In a distributed setup, the controller is known to occasionally experience errors when receiving flow data from the sniffer. Below is an example of such an error:
+
+```
+Traceback (most recent call last):
+  File "script.py", line 362, in <module>
+    response = recv_message_test()
+  File "/home/alohne/DyMonD/client.py", line 57, in recv_message_test
+    data = s.recv(int.from_bytes(size, "big")).decode("utf-8")
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 1154: invalid start byte
+```
+
+If this error occurs when using the standard sniffer, it can be fixed by modifying the line which includes the comment "MAY NEED TO MODIFY IF EXPERIENCING DECODE ERRORS" in the function `recv_message()` in `client.py`. If the error occurs when using sniffer without the deep learning model (see [this section](https://github.com/a-a-lohn/DyMonD/wiki/Additional-Notes#sniffer_no_modelcpp) for more details), it can be fixed by modifying the line which includes the comment "MAY NEED TO MODIFY IF EXPERIENCING DECODE ERRORS" in the function `recv_message_test()` in `client.py`.
+
+If the line to be modified was originally commented out, uncommented it, else vice versa. If the issue persists, alter the sleep time without exceeding 0.02 seconds (beyond which the time it takes to receive incoming messages becomes too long).
+
 ### Sniffer Running Time
 Currently, the optional argument `-t` for the sniffer script allows the user to specify a length of time for the sniffer to track flows through one component (during live application sniffing) or to read a capture file. This leads to two potential issues:
 

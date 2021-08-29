@@ -11,7 +11,9 @@ The DyMonD framework can either be run on one machine or distributed over two ma
     - [`pcap`](https://askubuntu.com/questions/347788/how-can-i-install-libpcap-header-files-on-ubuntu-12-04) (likely already installed)
     - [`boost`](https://stackoverflow.com/questions/12578499/how-to-install-boost-on-ubuntu) (`boost_filesystem` and `boost_system` needed)
     - [`pthread`](https://askubuntu.com/questions/453860/unable-to-locate-package-pthread) (likely already installed)
-- **Python:** The controller requires Python version 3.5.2 or higher as well as [`protobuf`](https://pypi.org/project/protobuf/) from PyPI.
+- **Python:** The controller requires Python version 3.5.2 or higher as well as the following packages from PyPI:
+    - [`protobuf`](https://pypi.org/project/protobuf/).
+    - [`google-api-python-client`](google-api-python-client).
 
 # Run Full DyMonD Framework
 The main way to run DyMonD is by using all three of its components: the sniffer, the controller and the visualization tool. The framework can then be used to sniff either a live application or a capture file. Below are step-by-step procedures for running the framework in these two different cases. To use DyMonD in a distributed setup, note the **boldface text** in the steps.
