@@ -34,7 +34,7 @@ The user can indicate one of two ways for flows to be sent from the agent to the
 
 Regarding all the diagrams above, there are two differences that arise if the DyMonD framework is set to logging mode rather than the default TCP mode:
 1. **Communication flows** are no longer sent via TCP (but the **next hop interface** and the **network interface** *are* still sent via TCP).
-2. The **colours** of the different components must be disregarded, since all components must run on one machine.
+2. The **colours** of the different components of the DyMonD framework must be disregarded, since all of the framework's components must run on one machine.
 
 ## Standalone
 The standalone setup only uses the sniffer and produces a log of communication flows called `log.txt` in the `logs` folder. It can read packets from a capture file or pick up packets for a network interface in a live application.

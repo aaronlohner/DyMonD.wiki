@@ -45,6 +45,14 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
 
 
             The output should be two interfaces: the loopback interface and a second interface written in the format of `<STRING>@<LETTERS><NUMBER>`, as seen in the red box. The value in the green box corresponds to the container's IP address.
+
+            Note: An alternative to this command is to run:
+
+            ```
+            sudo docker exec -it <CONTAINER_NAME> cat /sys/class/net/eth<{`ETH_NUM`}>/iflink
+            ```
+
+            `CONTAINER_NAME` should be replaced accordingly. `ETH_NUM` can be 0 or 1, however, 0 is more common.  This will output a number that should be used as the `<NUMBER>` value in the following step.
         
         2. Run:
 
