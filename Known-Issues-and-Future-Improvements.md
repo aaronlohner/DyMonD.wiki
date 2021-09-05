@@ -37,7 +37,7 @@ Without the service detector module in the DyMonD agent, the agent can pass comm
 Instead of running the agent and controller for the framework from the command line, a UI will make user interaction with DyMonD more intuitive. None of the framework's components will be run from the command line.
 
 ### Multiple Agents on Distributed Application
-Instead of a single agent sniffing all the components of an application all on a single machine, multiple agents will be able to sniff components of a monitored application in parellel and in a distributed setting. The controller will be multithreaded to be able to collect flows and be in constant communication with the agents.
+Instead of a single agent sniffing all the components of an application all on a single machine, multiple agents will be able to sniff components of a monitored application in parallel and in a distributed setting. The controller will be multithreaded to be able to collect flows and be in constant communication with the agents.
 
 ### Continous Processes
 The controller will not only start when activated, but rather be constantly running and waiting for the user to use the framework from the UI. This also means that the controller and agent will not terminate once agents are finished sniffing, but rather wait for further user input.
