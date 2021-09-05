@@ -39,7 +39,7 @@ Instead of running the agent and controller for the framework from the command l
 ### Multiple Agents on Distributed Application
 Instead of a single agent sniffing all the components of an application all on a single machine, multiple agents will be able to sniff components of a monitored application in parallel and in a distributed setting. The controller will be multithreaded to be able to collect flows and be in constant communication with the agents.
 
-### Continous Processes
+### Continuous Processes
 The controller will not only start when activated, but rather be constantly running and waiting for the user to use the framework from the UI. This also means that the controller and agent will not terminate once agents are finished sniffing, but rather wait for further user input.
 
 ### Replace Interface Dictionary with Flow Detector Module
