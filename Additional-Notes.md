@@ -37,7 +37,7 @@ These notes are not directly related to the DyMonD framework, but may still be h
     - In the second shell, run the director (the IP address corresponds to that of the generator and may need to be replaced if the Docker container was restarted):
     
         ```
-        java -jar httploadgenerator.jar director -s 172.26.0.9 -a ./low.csv -l ./teastore_browse.lua -t 2
+        java -jar httploadgenerator.jar director -s 172.20.0.9 -a ./low.csv -l ./teastore_browse.lua -t 2
         ```
 
         - Must run this command in a directory which contains `low.csv` and `teastore_browse.lua` (may need to the change IP address in `teastore_browse.lua` if webui Docker container was restarted).
@@ -64,7 +64,7 @@ These notes are not directly related to the DyMonD framework, but may still be h
 ## `sniffer_no_model.cpp`
 `sniffer_no_model.cpp` sends a string to the controller over TCP (in addition to the regular flow information). The string is written to a file called `model_string.txt` in the `logs` folder by the controller. If sniffing a live application, the file will separate the strings obtained from each component with newlines and the words "Next flow".
 
-To use this mode, `sniffer_no_model.sh` must be used to compile the sniffer instead. Also, `script.py` must be run with the `-t` flag (and this flag should *only* be used when running the `sniffer_no_model.cpp` executable).
+To use this mode, `sniffer_no_model.sh` must be used to compile the sniffer instead. Also, `script.py` must be run in TCP mode and with the `-t` flag (and this flag should *only* be used when running the `sniffer_no_model.cpp` executable).
 
 ## Miscellaneous
 - LAN addresses for McGill nodes (the address of the node running the sniffer should be specified by the controller using the `-H` option in a distributed setup):
