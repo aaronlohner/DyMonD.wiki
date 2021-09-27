@@ -61,13 +61,13 @@ These notes are not directly related to the DyMonD framework, but may still be h
     - `-r`: specify number of requests (increase this value to increase workload runtime).
     - `-c`: specify number of clients to be spawned (decrease this value to increase workload runtime).
 
-## `sniffer_no_model.cpp`
-`sniffer_no_model.cpp` sends a string to the controller over TCP (in addition to the regular flow information). The string is written to a file called `model_string.txt` in the `logs` folder by the controller. If sniffing a live application, the file will separate the strings obtained from each component with newlines and the words "Next flow".
+## `agent_no_model.cpp`
+`agent_no_model.cpp` sends a string to the controller over TCP (in addition to the regular flow information). The string is written to a file called `model_string.txt` in the `logs` folder by the controller. If sniffing a live application, the file will separate the strings obtained from each component with newlines and the words "Next flow".
 
-To use this mode, `sniffer_no_model.sh` must be used to compile the sniffer instead. Also, `script.py` must be run with the `-t` flag (and this flag should *only* be used when running the `sniffer_no_model.cpp` executable).
+To use this mode, `agent_no_model.sh` must be used to compile the agent instead. Also, `script.py` must be run with the `-t` flag (and this flag should *only* be used when running the `agent_no_model.cpp` executable).
 
 ## Miscellaneous
-- LAN addresses for McGill nodes (the address of the node running the sniffer should be specified by the controller using the `-H` option in a distributed setup):
+- LAN addresses for McGill nodes (the address of the node running the agent should be specified by the controller using the `-H` option in a distributed setup):
     - `node-02`: 10.0.1.22
     - `compute-04`: 10.0.1.54
 - To monitor packets for a specific interface:
@@ -76,7 +76,7 @@ To use this mode, `sniffer_no_model.sh` must be used to compile the sniffer inst
     sudo tcpdump -i <interface> -w <output.pcap>
     ```
 
-    - If using this command to compare with packets detected by sniffer, be sure to only allow it to run for the same duration as the sniffer on the specified network interface.
+    - If using this command to compare with packets detected by agent, be sure to only allow it to run for the same duration as the agent on the specified network interface.
 
 - To filter through a Docker container, can run a command like:
 

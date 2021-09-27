@@ -5,7 +5,7 @@
     2. [Run Full DyMonD Framework](Getting-Started#Run-Full-DyMonD-Framework)
         1. [Capture from Live Application](Getting-Started#Capture-from-Live-Application)
         2. [Capture from File](Getting-Started#Capture-from-File)
-    3. [Run DyMonD Sniffer as Standalone](Getting-Started#Run-DyMonD-Sniffer-as-Standalone)
+    3. [Run DyMonD Agent as Standalone](Getting-Started#Run-DyMonD-Agent-as-Standalone)
 2. **[Architecture](Architecture)**
     1. [Capture from Live Application](Architecture#Capture-from-Live-Application)
     2. [Capture from File](Architecture#Capture-from-File)

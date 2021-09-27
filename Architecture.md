@@ -10,7 +10,7 @@ Note the following items about the black box architectural diagrams presented be
 ## Capture from Live Application
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/live-architecture.png]]
 
-The controller is started by the user with the IP address of the first component in the monitored application as input. The controller determines which network interface corresponds to this IP and future IPs using a dictionary. This dictionary is in the form of a text file and must reside on the same machine as the controller. Once the network interface is determined, it is sent to the agent (often referred to as the "sniffer" in this wiki), which produces the communication flows. The controller uses the communication flows to determine the next interface to sniff using its hop extractor module. This back and forth process between the controller and agent will continue until no new interfaces are detected by the hop extractor. At this point, the controller calls its call graph producer module. The module creates a JSON file that can then be used as input to the Webvowl visualization tool, which generates the call graph.
+The controller is started by the user with the IP address of the first component in the monitored application as input. The controller determines which network interface corresponds to this IP and future IPs using a dictionary. This dictionary is in the form of a text file and must reside on the same machine as the controller. Once the network interface is determined, it is sent to the agent, which produces the communication flows. The controller uses the communication flows to determine the next interface to sniff using its hop extractor module. This back and forth process between the controller and agent will continue until no new interfaces are detected by the hop extractor. At this point, the controller calls its call graph producer module. The module creates a JSON file that can then be used as input to the Webvowl visualization tool, which generates the call graph.
 
 Below is a sequence diagram representing high-level function calls among the DyMonD components in the architecture described above. Note that the monitored application is not part of the DyMonD framework and is not included in any of the sequence diagrams.
 
@@ -37,7 +37,7 @@ Regarding all the diagrams above, there are two differences that arise if the Dy
 2. The **colours** of the different components of the DyMonD framework must be disregarded, since all of the framework's components must run on one machine.
 
 ## Standalone
-The standalone setup only uses the sniffer and produces a log of communication flows called `log.txt` in the `logs` folder. It can read packets from a capture file or pick up packets for a network interface in a live application.
+The standalone setup only uses the agent and produces a log of communication flows called `log.txt` in the `logs` folder. It can read packets from a capture file or pick up packets for a network interface in a live application.
 
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/standalone-architecture.png]]
 
