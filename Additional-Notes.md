@@ -64,7 +64,7 @@ These notes are not directly related to the DyMonD framework, but may still be h
 ## `agent_no_model.cpp`
 `agent_no_model.cpp` sends a string to the controller over TCP (in addition to the regular flow information). The string is written to a file called `model_string.txt` in the `logs` folder by the controller. If sniffing a live application, the file will separate the strings obtained from each component with newlines and the words "Next flow".
 
-To use this mode, `agent_no_model.sh` must be used to compile the agent instead. Also, `script.py` must be run in TCP mode and with the `-t` flag (and this flag should *only* be used when running the `agent_no_model.cpp` executable).
+To use this mode, `agent_no_model.sh` must be used to compile the agent instead. Also, `controller.py` must be run in TCP mode and with the `-t` flag (and this flag should *only* be used when running the `agent_no_model.cpp` executable).
 
 ## Miscellaneous
 - LAN addresses for McGill nodes (the address of the node running the agent should be specified by the controller using the `-H` option in a distributed setup):

@@ -2,7 +2,7 @@
 - Include additional requirements for deep learning model
 
 
-The DyMonD framework can either be run on one machine or distributed over two machines: one for the agent (i.e. `agent_MT_URLS.cpp`) and one for both the controller (i.e. `script.py`) and the visualization tool (see the wiki section on [Architecture](Architecture) for more details). For every machine intended to run a component of the framework, clone this repository and ensure that the requirements below are respected.
+The DyMonD framework can either be run on one machine or distributed over two machines: one for the agent (i.e. `agent_MT_URLS.cpp`) and one for both the controller (i.e. `controller.py`) and the visualization tool (see the wiki section on [Architecture](Architecture) for more details). For every machine intended to run a component of the framework, clone this repository and ensure that the requirements below are respected.
 
 # Requirements
 - **OS:** The DyMonD framework is meant to be run on Linux machines.
@@ -100,7 +100,7 @@ setup is being used, first run the following command (it may be necessary to cha
     In all cases, execute the controller script with:
 
     ```
-    python3 script.py -i IP -d {1,2,3} [-H HOST | -l [LOG]] [-o OUTPUT]
+    python3 controller.py -i IP -d {1,2,3} [-H HOST | -l [LOG]] [-o OUTPUT]
     ```
 
     - `-i`: Replace `IP` with the IP address of the first component of the monitored application that will be sniffed.
@@ -116,7 +116,7 @@ setup is being used, first run the following command (it may be necessary to cha
     Note: For more details on the available options for the controller, run:
 
     ```
-    python3 script.py -h
+    python3 controller.py -h
     ```
 
 6. Use the generated output file (located in the `json` folder **on the machine running the controller**) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including its source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE).
@@ -154,7 +154,7 @@ setup is being used, first run the following command (it may be necessary to cha
     In all cases, execute the controller script with:
 
     ```
-    python3 script.py -f FILE [-H HOST | -l [LOG]] [-o OUTPUT]
+    python3 controller.py -f FILE [-H HOST | -l [LOG]] [-o OUTPUT]
     ```
 
     - `-f`: Replace `FILE` with the name of the capture file, including the file extension.
@@ -168,7 +168,7 @@ setup is being used, first run the following command (it may be necessary to cha
     Note: For more details on the available optional arguments for the controller, run:
 
     ```
-    python3 script.py -h
+    python3 controller.py -h
     ```
 
 5. Use the generated output file (located in the `json` folder **on the machine running the controller**) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including its source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE)

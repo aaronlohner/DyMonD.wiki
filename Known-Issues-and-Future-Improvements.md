@@ -6,7 +6,7 @@ In a distributed setup, the controller is known to occasionally experience error
 
 ```
 Traceback (most recent call last):
-  File "script.py", line 362, in <module>
+  File "controller.py", line 362, in <module>
     response = recv_message_test()
   File "/home/alohne/DyMonD/client.py", line 57, in recv_message_test
     data = s.recv(int.from_bytes(size, "big")).decode("utf-8")
