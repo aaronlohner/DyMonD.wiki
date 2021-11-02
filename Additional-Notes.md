@@ -37,7 +37,7 @@ These notes are not directly related to the DyMonD framework, but may still be h
     - In the second shell, run the director (the IP address corresponds to that of the generator and may need to be replaced if the Docker container was restarted):
     
         ```
-        java -jar httploadgenerator.jar director -s 172.20.0.2 -a ./low.csv -l ./teastore_browse.lua -t 2
+        java -jar httploadgenerator.jar director -s 172.20.0.4 -a ./low.csv -l ./teastore_browse.lua -t 2
         ```
 
         - Must run this command in a directory which contains `low.csv` and `teastore_browse.lua` (may need to the change IP address in `teastore_browse.lua` if webui Docker container was restarted).
