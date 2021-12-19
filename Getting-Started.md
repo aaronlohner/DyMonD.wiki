@@ -2,18 +2,41 @@
 - Include additional requirements for deep learning model
 
 
-The DyMonD framework can either be run on one machine or distributed over two machines: one for the agent (i.e. `agent_MT_URLS.cpp`) and one for both the controller (i.e. `controller.py`) and the visualization tool (see the wiki section on [Architecture](Architecture) for more details). For every machine intended to run a component of the framework, clone this repository and ensure that the requirements below are respected.
+The DyMonD framework can either be run on one machine or distributed over two machines: one for the agent and another for the controller (see the wiki section on [Architecture](Architecture) for more details). In addition, the user's local machine is used to host the WebVOWL visualization tool.
 
 # Requirements
-- **OS:** The DyMonD framework is meant to be run on Linux machines.
-- **Protobuf:** One of the ways in which data is organized by the controller is by using [Google Protocol Buffers](https://developers.google.com/protocol-buffers). Protobuf 3.x for Python should be installed from the [Protobuf release page](https://github.com/protocolbuffers/protobuf/releases).
-- **C++:** The agent is compiled using g++ with the following external libraries:
+
+## Agent
+- Source: [DyMonD repository](https://github.com/aaronlohner/DyMonD)
+- OS: Linux
+- C++ dependencies:
     - [`pcap`](https://askubuntu.com/questions/347788/how-can-i-install-libpcap-header-files-on-ubuntu-12-04) (likely already installed)
     - [`boost`](https://stackoverflow.com/questions/12578499/how-to-install-boost-on-ubuntu) (`boost_filesystem` and `boost_system` needed)
-    - [`pthread`](https://askubuntu.com/questions/453860/unable-to-locate-package-pthread) (likely already installed)
-- **Python:** The controller requires Python version 3.5.2 or higher as well as the following packages from PyPI:
-    - [`protobuf`](https://pypi.org/project/protobuf/).
-    - [`google-api-python-client`](google-api-python-client).
+    - [`pthread`](https://askubuntu.com/questions/453860/unable-to-locate-package-pthread) (may already be installed)
+- Python 3.7 dependencies:
+    - `tensorflow` 2.5.0
+    - `keras` 2.4.3
+    - `numpy` 1.19.5
+    - `scikit-learn` 0.20.3
+    - `pandas` 0.24.2
+- Miscellaneous:
+    - Agent must reside on same machine as software switch connecting components of monitored application
+    - Python path on lines 4-7 of `Model.py` must be changed accordingly
+
+## Controller
+- Source: [DyMonD repository](https://github.com/aaronlohner/DyMonD)
+- OS: Linux
+- Protobuf 3.x for Python should be installed from the [Protobuf release page](https://github.com/protocolbuffers/protobuf/releases)
+- Python 3.5 dependencies:
+    - `protobuf`
+    - `google-api-python-client`
+    - `flask`
+
+## WebVOWL
+- Source: [WebVOWL1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE)
+- OS: Windows
+    - Note: To run on macOS or Linux, `chrome_path` on line 10 of `webserver.py` must be modified accordingly
+- Miscellaneous: Increase font size to 14px on line 8 of `css/webvowl.css`
 
 # Run Full DyMonD Framework
 The main way to run DyMonD is by using all three of its components: the agent, the controller and the visualization tool. The framework can then be used to sniff either a live application or a capture file. Below are step-by-step procedures for running the framework in these two different cases. To use DyMonD in a distributed setup, note the **boldface text** in the steps.
