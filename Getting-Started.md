@@ -1,7 +1,3 @@
-***TODO:***
-- Include additional requirements for deep learning model
-
-
 The DyMonD framework can either be run on one machine or distributed over two machines: one for the agent and another for the controller (see the wiki section on [Architecture](Architecture) for more details). In addition, the user's local machine is used to host the WebVOWL visualization tool.
 
 # Requirements
