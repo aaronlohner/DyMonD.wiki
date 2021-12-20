@@ -84,3 +84,48 @@ To use this mode, `agent_no_model.sh` must be used to compile the agent instead.
     sudo docker inspect CONTAINER_ID | grep "IP" | head -n30
     ```
 - Switch image in eventual architecture diagram source: https://www.pngegg.com/en/png-ezxew
+
+## Manually fetch interface-IP mapping
+
+    1. Display the names of the running Docker containers in the application with:
+
+        ```
+        sudo docker ps
+        ```
+    
+    2. For each container that is part of the application:
+
+        1. Run:
+
+            ```
+            sudo docker exec -it <CONTAINER_NAME> ip a
+            ```
+
+            `CONTAINER_NAME` should be replaced accordingly. A sample output of this command looks like this:
+
+            [[https://github.com/a-a-lohn/DyMonD/blob/main/images/grab_ip.png]]
+
+
+            The output should be two interfaces: the loopback interface and a second interface written in the format of `<STRING>@<LETTERS><NUMBER>`, as seen in the red box. The value in the green box corresponds to the container's IP address.
+
+            Note: An alternative to this command is to run:
+
+            ```
+            sudo docker exec -it <CONTAINER_NAME> cat /sys/class/net/eth<{`ETH_NUM`}>/iflink
+            ```
+
+            `CONTAINER_NAME` should be replaced accordingly. `ETH_NUM` can be 0 or 1, however, 0 is more common.  This will output a number that should be used as the `<NUMBER>` value in the following step.
+        
+        2. Run:
+
+            ```
+            ip a|grep ^<NUMBER>
+            ```
+            
+            `<NUMBER>` corresponds to the same number from the red box above. A sample output of this command is:
+
+            [[https://github.com/a-a-lohn/DyMonD/blob/main/images/grab_interface2.png]]
+
+            The portion surrounded by the red box corresponds to the name of the network interface for the container.
+
+        3. Ensure the `InterfacesX.txt` file contains one line with both the network interface and IP address found above. If the newly found IP address is already present on a line with a different interface, replace the interface with the one found above.
