@@ -2,13 +2,17 @@ Running the DyMonD framework with different settings causes it to behave in sign
 
 ## 1: Full Framework
 Diagram for the full DyMonD framework:
+
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/component1.png]]
 
 Controller:
+
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/controller1.png]]
+
 Note that the user-specified time, which is not used by the controller and is sent to the agent, is omitted from this diagram for simplicity.
 
 Agent:
+
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/agent1.png]]
 
 The UI and the visualization tool are hosted on the user's local machine, while the agent and controller may be on different machines. The agent resides on the same machine as the interfaces dictionary file (`Interfaces.csv`) as well as the software switch connecting the components of the monitored application.
@@ -17,6 +21,7 @@ The user begins by entering the required information in the UI. The information 
 
 ## 2: Command-line
 Diagram for using DyMonD framework from command line:
+
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/component2.png]]
 
 The colour scheme of the diagram can be interpreted as follows:
@@ -36,16 +41,21 @@ This setup is very similar to the full framework setup, except that there is no 
 The diagrams for the controller and agent can be further simplified for this setup.
 
 Controller:
+
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/controller2.2.png]]
+
 Note that the user-specified time as well as required/provided interfaces relating to the mode of sending flows are omitted from this diagram for simplicity.
 
 Agent:
+
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/agent2.2.png]]
 
 Setup 2.2 is essentially a simplified version of setup 2.1. After the agent receives the name of the capture file from the controller, the agent simply reads the capture file and sends back the communication flows. Since no application is being monitored, the interfaces dictionary is not necessary. For the same reason, the controller does not use its next hop extractor, rather it produces the call graph file immediately after receiving the communication flows from the agent.
 
 ## 3: Standalone
+
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/agent3.png]]
+
 The colour scheme of the diagram can be interpreted as follows:
 - For capture from a live application, the interfaces and components that are used are indicated with blue text, while red text can be disregarded
 - For capture from a file, the required interfaces are indicated with red text, while interfaces and components with blue text can be disregarded
