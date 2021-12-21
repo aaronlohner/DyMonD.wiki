@@ -1,44 +1,53 @@
-Running the DyMonD framework with different settings causes it to behave in significantly different ways (see the [Getting Started](Getting-Started) section for more details). It is easiest to understand how these various setups are implemented through diagrams. The diagrams in the [Capture from Live Application](Architecture#Capture-from-Live-Application) section below most ressemble the diagrams for the DyMonD framework's eventual architecture (see the [Eventual DyMonD Architecture](Known-Issues-and-Future-Improvements#Eventual-DyMonD-Architecture) for reference).
+Running the DyMonD framework with different settings causes it to behave in significantly different ways (see the [Getting Started](Getting-Started) section for more details). It is easiest to understand how these various setups are implemented through component diagrams.
 
-Note the following items about the black box architectural diagrams presented below:
+## 1: Full Framework
+Diagram for the full DyMonD framework:
+[[https://github.com/a-a-lohn/DyMonD/blob/main/images/component1.png]]
 
-- Components (represented by rectangles) of the same colour must all run on the same machine in a distributed setup.
-- Elements within a dashed circle attached to a component denote that component's internal modules.
-- The *monitored application* consists of several components but is represented as a single one as a simplification.
-- Red arrows indicate that an input/output is being sent over TCP.
+Controller:
+[[https://github.com/a-a-lohn/DyMonD/blob/main/images/controller1.png]]
+Note that the user-specified time, which is not used by the controller and is sent to the agent, is omitted from this diagram for simplicity.
 
-## Capture from Live Application
-[[https://github.com/a-a-lohn/DyMonD/blob/main/images/live-architecture.png]]
+Agent:
+[[https://github.com/a-a-lohn/DyMonD/blob/main/images/agent1.png]]
 
-The controller is started by the user with the IP address of the first component in the monitored application as input. The controller determines which network interface corresponds to this IP and future IPs using a dictionary. This dictionary is in the form of a text file and must reside on the same machine as the controller. Once the network interface is determined, it is sent to the agent, which produces the communication flows. The controller uses the communication flows to determine the next interface to sniff using its hop extractor module. This back and forth process between the controller and agent will continue until no new interfaces are detected by the hop extractor. At this point, the controller calls its call graph producer module. The module creates a JSON file that can then be used as input to the Webvowl visualization tool, which generates the call graph.
+The UI and the visualization tool are hosted on the user's local machine, while the agent and controller may be on different machines. The agent resides on the same machine as the interfaces dictionary file (`Interfaces.csv`) as well as the software switch connecting the components of the monitored application.
 
-Below is a sequence diagram representing high-level function calls among the DyMonD components in the architecture described above. Note that the monitored application is not part of the DyMonD framework and is not included in any of the sequence diagrams.
+The user begins by entering the required information in the UI. The information is then sent to the controller over TCP. The controller passes on the name of the user-entered IP address and monitoring time to the agent, which network interface corresponds to this IP and future IPs using a dictionary. Once the network interface is determined, the agent monitors application traffic on that interface and subsequently produces the communication flows. The flows are sent over TCP to the controller, where they are stored as repeated Protobuf messages and are used to determine the IP address of the next application component to monitor. This back and forth process between the controller and agent will continue until no new components are detected by the controller's next hop extractor. At this point, the controller uses its call graph producer to create a JSON object that is sent back to the user's local machine over TCP. The user then opens the JSON local JSON file using the WebVOWL visualization tool, which generates the call graph.
 
-[[https://github.com/a-a-lohn/DyMonD/blob/main/images/live-sequence.png]]
+## 2: Command-line
+Diagram for using DyMonD framework from command line:
+[[https://github.com/a-a-lohn/DyMonD/blob/main/images/component2.png]]
 
-The controller begins running once the user starts it up with an IP input and stays running until the JSON file is produced. The next hop interface is only sent to the agent if one exists, else it is not sent. The loop is broken when no new interfaces are detected by the hop extractor, and a final call graph is produced by manually passing the JSON output into the Webvowl tool. The agent starts running before the controller is started, but is eventually terminated by the controller.
-
-## Capture from File
-Below is a diagram that shows the communications which take place when the framework sniffs packets from a file rather than monitors a live application.
-
-[[https://github.com/a-a-lohn/DyMonD/blob/main/images/file-architecture.png]]
-
-The user inputs the name of the capture file to be sniffed. Other than that, the only difference from the previous architectural diagram is the omission of the next hop extractor: since there is no application being monitored, the agent simply reads the capture file and there is no need for the hop extractpr module.
-
-[[https://github.com/a-a-lohn/DyMonD/blob/main/images/file-sequence.png]]
-
-The lack of an application to monitor implies that only one round of communication is needed between the controller and the agent, so there is no loop as seen in the sequence diagram in the previous section.
+The colour scheme of the diagram can be interpreted as follows:
+- For setting 2.1 (capture from live application), the required interfaces are indicated with blue text rather than red
+- For setting 2.2 (capture from file), the required interfaces are indicated with red text rather than blue
+- Exactly one of the two interfaces with grey text are required, depending on whether TCP mode or logging mode is being used (see [note below](Architecture#A-Note-about-Sending-Flows-TCP-vs-Logging))
 
 ### A Note about Sending Flows: TCP vs Logging
-The user can indicate one of two ways for flows to be sent from the agent to the controller: using TCP or using logs (i.e. TCP mode or logging mode). The diagrams in the two sections above show the DyMonD framework when running the controller in **TCP mode** (i.e. omitting the `-l` option for `controller.py`). Having TCP communication allows the controller and agent to run on different machines, so this mode is mandatory in a distributed setup. In logging mode, the flows are instead written to a temporary log by the agent. The agent will then notify the controller when it is done writing, and the controller updates a master log (the name of this log is the argument to `-l`) with new flows. Logging mode can only be run if both the controller and agent have access to the temporary log, which is ensured by the framework by requiring that the controller and agent be on the same machine for this mode.
+In the command line setup, the user can indicate one of two ways for flows to be sent from the agent to the controller: using TCP or using logs (i.e. TCP mode or logging mode). In TCP mode, the flows are sent as bytestrings over TCP and stored as repeated Protobuf messages on the controller. In logging mode, the flows are instead written to a temporary log by the agent. The agent will then notify the controller when it is done writing, and the controller updates a master communication flows log with new flows.
 
-Regarding all the diagrams above, there are two differences that arise if the DyMonD framework is set to logging mode rather than the default TCP mode:
-1. **Communication flows** are no longer sent via TCP (but the **next hop interface** and the **network interface** *are* still sent via TCP).
-2. The **colours** of the different components of the DyMonD framework must be disregarded, since all of the framework's components must run on one machine.
+In a distributed setup, where the controller and agent run on different machines, TCP mode is mandatory. If the controller and agent are on the same machine, either mode can be used.
 
-## Standalone
-The standalone setup only uses the agent and produces a log of communication flows called `log.txt` in the `logs` folder. It can read packets from a capture file or pick up packets for a network interface in a live application.
+### 2.1: Capture from Live Application
+This setup is very similar to the full framework setup, except that there is no UI and the user can now configure the mode in which communications are sent from the agent to controller. If the user chooses TCP mode, the agent host address should be specified (else default is localhost), and if logging mode is chosen, the user can give a name for the log file (else a default name is chosen). The mode is then communicated from the controller to the agent and the communication flows are sent back using the specified mode.
 
-[[https://github.com/a-a-lohn/DyMonD/blob/main/images/standalone-architecture.png]]
+### 2.2: Capture from File
+The diagrams for the controller and agent can be further simplified for this setup.
 
-[[https://github.com/a-a-lohn/DyMonD/blob/main/images/standalone-sequence.png]]
+Controller:
+[[https://github.com/a-a-lohn/DyMonD/blob/main/images/controller2.2.png]]
+Note that the user-specified time as well as required/provided interfaces relating to the mode of sending flows are omitted from this diagram for simplicity.
+
+Agent:
+[[https://github.com/a-a-lohn/DyMonD/blob/main/images/agent2.2.png]]
+
+Setup 2.2 is essentially a simplified version of setup 2.1. After the agent receives the name of the capture file from the controller, the agent simply reads the capture file and sends back the communication flows. Since no application is being monitored, the interfaces dictionary is not necessary. For the same reason, the controller does not use its next hop extractor, rather it produces the call graph file immediately after receiving the communication flows from the agent.
+
+## 3: Standalone
+[[https://github.com/a-a-lohn/DyMonD/blob/main/images/agent3.png]]
+The colour scheme of the diagram can be interpreted as follows:
+- For capture from a live application, the interfaces and components that are used are indicated with blue text, while red text can be disregarded
+- For capture from a file, the required interfaces are indicated with red text, while interfaces and components with blue text can be disregarded
+
+The standalone setup only uses the agent and produces a log of communication flows called `log.txt` in the `logs` folder. It can read packets from a capture file or pick up packets for one component of a monitored application.

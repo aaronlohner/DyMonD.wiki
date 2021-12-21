@@ -53,7 +53,7 @@ The main way to run DyMonD is to monitor a live application by using all four of
     waitress-serve --port=8000 controller:app
     ```
 
-Note: The default port to host the controller is 8000. Changing this would affect the port that must be specified in the GET request `r` of `ui_server.py` (from `DyMonD-local`) on line 32.
+    Note: The default port to host the controller is 8000. Changing this would affect the port that must be specified in the GET request `r` of `ui_server.py` (from `DyMonD-local`) on line 32.
 
 2. On the machine hosting the agent, compile the agent by running the following command from the root of the `DyMonD` repository:
     ```
@@ -118,12 +118,12 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
     In all cases, execute the controller script with:
 
     ```
-    python3 controller.py -i IP [-H HOST | -l [LOG]] [-t [5-1000]] [-o OUTPUT]
+    python3 controller.py -i IP [-H [HOST] | -l [LOG]] [-t [5-1000]] [-o OUTPUT]
     ```
 
     - `-i`: Replace `IP` with the IP address of the first component of the monitored application that will be sniffed.
 
-    - `-H`: **If the agent is running on a different machine than the controller, specify the address of the agent host,** else omit this argument.
+    - `-H`: **If the agent is running on a different machine than the controller, specify the address of the agent host,** else omit this argument (defaults to localhost).
     
     - `-l`: If running in log mode as opposed to TCP mode (read more about the difference in this [note](Architecture#A-Note-about-Sending-Flows-TCP-vs-Logging)), use the `-l` flag and optionally specify the name of the log file (uses `log.txt` if no argument is specified).
     
@@ -167,12 +167,12 @@ In this setup, the framework reads packet information from a pcap file rather th
     In all cases, execute the controller script with:
 
     ```
-    python3 controller.py -f FILE [-H HOST | -l [LOG]] [-t [5-1000]] [-o OUTPUT]
+    python3 controller.py -f FILE [-H [HOST] | -l [LOG]] [-t [5-1000]] [-o OUTPUT]
     ```
 
     - `-f`: Replace `FILE` with the name of the capture file, including the file extension.
     
-    - `-H`: **If the agent is running on a different machine than the controller, specify the address of the agent host,** else omit this argument.
+    - `-H`: **If the agent is running on a different machine than the controller, specify the address of the agent host,** else omit this argument (defaults to localhost).
     
     - `-l`: If running in log mode as opposed to TCP mode (read more about the difference in this [note](Architecture#A-Note-about-Sending-Flows-TCP-vs-Logging)), use the `-l` flag and optionally specify the name of the log file (uses `log.txt` if no argument is specified).
 

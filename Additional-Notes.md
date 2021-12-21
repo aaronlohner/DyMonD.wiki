@@ -129,3 +129,6 @@ To use this mode, `agent_no_model.sh` must be used to compile the agent instead.
             The portion surrounded by the red box corresponds to the name of the network interface for the container.
 
         3. Ensure the `InterfacesX.txt` file contains one line with both the network interface and IP address found above. If the newly found IP address is already present on a line with a different interface, replace the interface with the one found above.
+
+
+## Adding new protobuf params

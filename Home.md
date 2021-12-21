@@ -6,7 +6,7 @@ Check out the other pages in this wiki to learn more the DyMonD framework.
 
 ## Table of Contents
 ### [Getting Started](Getting-Started)
-1. [Requirements](Getting-Started#Requirements)
+1. [Requirements](Getting-Started#Preliminary-Requirements)
 2. [Run Full DyMonD Framework](Getting-Started#Run-Full-DyMonD-Framework)
     1. [Capture from Live Application](Getting-Started#Capture-from-Live-Application)
     2. [Capture from File](Getting-Started#Capture-from-File)
