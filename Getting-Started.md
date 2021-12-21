@@ -27,18 +27,18 @@ The DyMonD framework can be run in three different ways, depending on which of i
     - `protobuf`
     - `google-api-python-client`
     - `flask`
+    - `waitress`
 
-## WebVOWL
-- Source: [WebVOWL1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE)
-- Clone source repository into root of DyMonD repository folder (do not change directory names or file names)
-- Increase font size to 14px on line 8 of `css/webvowl.css`
-
-## UI
-- OS: Windows
-    - Note: To run on macOS or Linux, `chrome_path` on line 10 of `webserver.py` must be modified accordingly
-- `webserver.py` modifications:
-    - Value of `host` in `payload` dictionary (line 30) corresponds to address of machine hosting the agent
-    - URL in GET request `r` (line 34) requires address and port destination of machine hosting the controller
+## UI and Visualization
+- Source: [DyMonD-local repository](https://github.com/aaronlohner/DyMonD-local)
+- Clone source repository onto local machine
+- `ui_server.py` modifications (only needed if running setup 1 below):
+    - Default OS is Windows. To run on macOS or Linux, `chrome_path` on line 9 of `ui_server.py` must be modified accordingly
+    - Value of `host` in `payload` dictionary (line 28) corresponds to address of machine hosting the agent
+    - URL in GET request `r` (line 32) requires address and port destination of machine hosting the controller
+- Python dependencies (for UI only):
+    - `flask`
+    - `waitress`
 
 # Setup Modes
 The DyMonD framework can be set up in three ways, each making use of a different set of the framework's components. For the setups that monitor a live application, the monitored application is assumed to be distributed over several Docker containers. (An) additional container(s) is/are typically used to run a workload so that the application has internal traffic to be detected by DyMonD. Applications that have been tested with the DyMonD framework include the [YCSB](https://github.com/brianfrankcooper/YCSB/wiki) tool, the [TeaStore](https://github.com/DescartesResearch/TeaStore/wiki) microservice, and the [Sock Shop](https://microservices-demo.github.io/docs/index.html) microservice. To read more about the setups for these different third-party applications and workloads, visit their respective website and see the [Additional Notes](Additional-Notes) section.
@@ -48,8 +48,37 @@ In all cases, to use DyMonD in a distributed setup, make note of the **boldface 
 ## 1: Full Framework (Agent, Controller, WebVOWL, and UI)
 The main way to run DyMonD is to monitor a live application by using all four of the framework's components.
 
+1. On the machine hosting the controller, start up the controller by running the following command from the root of the `DyMonD` repository:
+    ```
+    waitress-serve --port=8000 controller:app
+    ```
+
+Note: The default port to host the controller is 8000. Changing this would affect the port that must be specified in the GET request `r` of `ui_server.py` (from `DyMonD-local`) on line 32.
+
+2. On the machine hosting the agent, compile the agent by running the following command from the root of the `DyMonD` repository:
+    ```
+    ./agent.sh
+    ```
+
+    Subsequently run the agent using the command:
+
+    ```
+    sudo ./agent
+    ```
+
+3. On the local machine, start up the UI by running the following command from the root of the `DyMonD-local` repository:
+    ```
+    waitress-serve --listen=localhost:5000 ui_server:app
+    ```
+
+4. If using a workload to generate traffic for the monitored application, start up the workload now.
+
+5. Enter the required information in the UI to start the monitoring process.
+
+6. Once the monitoring is complete, in the menu on the bottom of the newly opened tab, click `Ontology` > `Select ontology file` and open the newly generated JSON file (with the name as specified in step 5) under `DyMonD-local/json`.
+
 ## 2: Command-line (Agent, Controller, and WebVOWL)
-The command-line setup of the framework can be used to sniff either a live application or a capture file. Below are step-by-step procedures for running the framework in these two different cases. To use DyMonD in a distributed setup, note the **boldface text** in the steps.
+The command-line setup of the framework can be used to sniff either a live application or a capture file.
 
 ### 2.1: Capture from Live Application
 The instructions in this section indicate how to run DyMonD while monitoring an application distributed over several Docker containers. In this type of setup, both the agent and controller are run as scripts rather than as servers.
@@ -60,27 +89,27 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
 
     1. Run the command:
     ```
-    ./get_mapping <CONTAINER_NAME>
+    ./get_mapping CONTAINER_NAME
     ```
-    `CONTAINER_NAME` should be replaced accordingly. The format for the output of this command is `<INTERFACE> <IP>`.
+    `CONTAINER_NAME` should be replaced accordingly. The format for the output of this command is `INTERFACE IP`.
 
     2. Copy the command output into the `Interfaces.txt` file as a new line, or use it to replace an existing line that has the same IP address.
 
 3. In the first shell, compile the agent by running the command:
     
     ```
-    ./agent.sh -c
+    ./agent.sh
     ```
 
-4. Subsequently run the agent using the command:
+    Subsequently run the agent using the command:
 
     ```
     sudo ./agent -c
     ```
 
-5. In the shells meant for the application workload, prepare the workload to be started. Depending on how long the workload runs for, it may be preferable to start running it immediately before the step 5 (i.e. running the controller). Therefore, it is recommended to prepare the command in step 5 first but to only carry out the command in that step right after starting the workload.
+4. If using a workload to generate traffic for the monitored application: In the shells meant for the application workload, prepare the workload to be started. Depending on how long the workload runs for, it may be preferable to start running it immediately before the step 5 (i.e. running the controller). Therefore, it is recommended to prepare the command in step 5 first but to only carry out the command in that step right *after* starting the workload.
 
-6. In the second shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command**:
+5. In the second shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command**:
 
     ```
     ./protos.sh
@@ -108,26 +137,28 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
     python3 controller.py -h
     ```
 
-7. Use the generated output file (located in the `json` folder **on the machine running the controller**) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including its source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE).
+6. Use the generated output file (located in the `json` folder **on the machine running the controller**) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including its source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE).
 
 ### 2.2: Capture from File
 In this setup, the framework reads packet information from a pcap file rather than monitor a live application.
 
 1. Open the `DyMonD` repository in two shell windows. **The two shells do not need to be on the same machine.** The first shell will be used to run the agent and the second shell will run the controller.
+
 2. If this is the first time DyMonD is being run, create a folder called `captures` in the root of the repository **on the machine where the agent is to be run.** Ensure that the capture file (should be a `.pcap` file) to be sniffed is located within this folder.
+
 3. In the first shell, compile the agent by running the command:
     
     ```
-    ./agent.sh -c
+    ./agent.sh
     ```
 
-4. Subsequently run the agent using the command:
+    Subsequently run the agent using the command:
 
     ```
     sudo ./agent -c
     ```
 
-5. In the second shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command**:
+4. In the second shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command**:
 
     ```
     ./protos.sh
@@ -155,7 +186,7 @@ In this setup, the framework reads packet information from a pcap file rather th
     python3 controller.py -h
     ```
 
-6. Use the generated output file (located in the `json` folder **on the machine running the controller**) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including its source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE)
+5. Use the generated output file (located in the `json` folder **on the machine running the controller**) as input to the visualization tool to see the call graph. Further information about the visualization tool that generates the call graph, including its source code and how to run it, can be found in the [webvowl1.1.7SE repository](https://github.com/qqqqyyy/webvowl1.1.7SE)
 
 ## 3: Standalone (Agent)
 The standalone setup runs the agent on its own. It does not produce a JSON file that can be used for the visualization tool to generate a call graph. In standalone, it is still possible to capture from either a live application or a file. However, without the controller, the agent will only monitor network traffic on a single component during live application capture.
