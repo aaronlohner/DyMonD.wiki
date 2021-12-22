@@ -2,17 +2,15 @@ These notes are not all directly related to the DyMonD framework, but may still 
 
 # Workloads
 ## YCSB Workload
+- Application URL: https://github.com/brianfrankcooper/YCSB
 - Existing setup on `compute-04`
 - Must always clear Memcache before each run of the workload using the following commands (the IP address corresponds to that of the Memcache and may need to be replaced if the Docker container was restarted):
-
     ```
     telnet 172.17.0.2 11211
     flush_all
     quit
     ```
-
 - Enter the Docker container to run the workload and run it:
-
     ```
     sudo docker exec -it ycsbclient bash
     cd YCSBCLIENT/bin
@@ -20,6 +18,7 @@ These notes are not all directly related to the DyMonD framework, but may still 
     ```
 
 ## TeaStore Workload
+- Application URL: https://github.com/DescartesResearch/TeaStore
 - Existing setup on `node-02`
 - Command to install workload:
     ```
@@ -27,29 +26,30 @@ These notes are not all directly related to the DyMonD framework, but may still 
     ```
 - Use two shells to run the workload, one for the load generator and one for the director
     - In first shell, enter the Docker container and run the load generator:
-        
         ```
         sudo docker exec -it generator bash
         java -jar httploadgenerator.jar loadgenerator
         ```
-
     - In the second shell, run the director (the IP address corresponds to that of the generator and may need to be replaced if the Docker container was restarted):
-    
         ```
         java -jar httploadgenerator.jar director -s GENERATOR_IP -a ./PATH/TO/WORKLOAD -l ./PATH/TO/teastore_browse.lua -t 2
         ```
-
         - `-t`: specifies how many client threads to spawn
         - Replace GENERATOR_IP with the IP of the Docker container for the generator (e.g. `172.20.0.2`)
         - The workload files (`low.csv`, `low2.csv`, and `increasingMedIntensity.csv`) could be found in `/home/alohne/` on `node-02`
             - Running `low2.csv` is equivalent to running `low.csv` twice
-        - The IP address in `teastore_browse.lua` should correspond to that of the Docker container for the webui
-    
+        - The IP address in `teastore_browse.lua` should correspond to that of the Docker container for the WebUI
+- To view the TeaStore WebUI, in a browser
+    1. ssh into the node hosting the TeaStore using the IP address of the WebUI. For example, assuming the WebUI is at IP `172.20.0.4` on `node-02`, run:
+    ```
+    ssh -L 8080:172.20.0.4:8080 node-02
+    ```
+    2. Visit `http://localhost:8080`
 
 ## SockShop Workload
+- Application URL: https://microservices-demo.github.io
 - Existing setup on `node-02`
 - To start up workload containers:
-    
     ```
     sudo docker start docker-compose_queue-master_1 docker-compose_orders_1 docker-compose_payment_1 docker-compose_orders-db_1 docker-compose_catalogue-db_1 docker-compose_carts-db_1 docker-compose_front-end_1 docker-compose_carts_1 docker-compose_user-db_1 docker-compose_user_1 docker-compose_catalogue_1 docker-compose_edge-router_1 docker-compose_shipping_1 docker-compose_rabbitmq_1
     ```
@@ -63,11 +63,6 @@ These notes are not all directly related to the DyMonD framework, but may still 
     - `-r`: Specify number of requests (increase this value to increase workload runtime)
     - `-c`: Specify number of clients to be spawned (decrease this value to increase workload runtime)
     - Note: Specifying `-r 10000 -c 2` will cause the workload to run for approximately two minutes
-
-## `agent_no_model.cpp`
-`agent_no_model.cpp` sends a string to the controller over TCP (in addition to the regular flow information). The string is written to a file called `model_string.txt` in the `logs` folder by the controller. If sniffing a live application, the file will separate the strings obtained from each component with newlines and the words "Next flow".
-
-To use this mode, `agent_no_model.sh` must be used to compile the agent instead. Also, `controller.py` must be run in TCP mode and with the `-t` flag (and this flag should *only* be used when running the `agent_no_model.cpp` executable).
 
 # Sending Data
 ## Send Data from Controller to Agent
@@ -94,8 +89,13 @@ To add more data to be sent in general:
 
 # Miscellaneous
 - LAN addresses for McGill nodes (the address of the node running the agent should be specified by the controller using the `-H` option in a distributed setup):
-    - `node-02`: 10.0.1.22
-    - `node-ovs`: 10.0.1.36
+    - `bmj-cluster.cs.mcgill.ca`: 132.206.55.112
+        - `node-02`: 10.0.1.22
+        - `node-ovs`: 10.0.1.36
+- Port mappings: The following ports from `bmj-cluster.cs.mcgill.ca` are mapped to ports on nodes within the cluster
+    - 12290 mapped to `node-02:8000`
+    - 13680 mapped to `node-ovs:8000`
+    - 15480 mapped to `compute-04:15480`
 - If running agent on `node-02`, make sure to avoid using the conda environment to have the correct dependencies
     - If command line prompt starts with `(base)`, enter the command `conda deactivate`
 - If running controller on `node-ovs`, make sure to use the conda environment to have the correct to dependencies
@@ -106,6 +106,12 @@ To add more data to be sent in general:
     ```
 
     - If using this command to compare its output with packets detected by the agent, be sure to only allow it to run for the same duration as the agent on the specified network interface.
+
+## Ignore Flows on Certain Ports
+Certain ports, such as standard ports for DNS and SSH, can be ignored by the controller when determining the next IP address to send to the agent. Whenever a call is made to the `next_hop_extractor()` function in `controller.py`, the parameter `blacklisted_ips` (which is currently unused) should contain the list of IP addresses to disregard.
+
+## Debug Model Predictions for Flows
+To view the string that is sent to the model, see the comment around line 598 of `agent.cpp`. To view the model predictions scores, see `predictions.txt` generated by `agent.cpp` around line 612.
 
 ## Manually Obtain Interface-IP Pair
 The output values for the `get_mapping.sh` script can be achieved through the following steps:

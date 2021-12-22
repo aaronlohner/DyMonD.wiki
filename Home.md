@@ -24,6 +24,5 @@ Check out the other pages in this wiki to learn more the DyMonD framework.
 2. [Sending Data](Developer-Notes#Sending-Data)
 3. [Miscellaneous](Developer-Notes#Miscellaneous)
 ### [Issues and Improvements](Known-Issues-and-Future-Improvements)
-1. [Known Issues](Known-Issues-and-Future-Improvements#Known-Issues)
-2. [Future Improvements](Known-Issues-and-Future-Improvements#Future-Improvements)
-3. [Eventual DyMonD Architecture](Known-Issues-and-Future-Improvements#Eventual-DyMonD-Architecture)
+1. [Known Issues](Known-Issues-and-Possible-Extensions#Known-Issues)
+2. [Future Improvements](Known-Issues-and-Possible-Extensions#Possible-Extensions)

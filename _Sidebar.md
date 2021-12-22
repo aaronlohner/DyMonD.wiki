@@ -18,7 +18,6 @@
     1. [Workloads](Developer-Notes#Workloads)
     2. [Sending Data](Developer-Notes#Sending-Data)
     3. [Miscellaneous](Developer-Notes#Miscellaneous)
-4. **[Issues and Improvements](Known-Issues-and-Future-Improvements)**
+4. **[Issues and Exensions](Known-Issues-and-Possible-Extensions)**
     1. [Known Issues](Known-Issues-and-Future-Improvements#Known-Issues)
-    2. [Future Improvements](Known-Issues-and-Future-Improvements#Future-Improvements)
-    3. [Eventual DyMonD Architecture](Known-Issues-and-Future-Improvements#Eventual-DyMonD-Architecture)
+    2. [Possible Extensions](Known-Issues-and-Future-Improvements#Possible-Extensions)
