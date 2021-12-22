@@ -1,5 +1,6 @@
-These notes are not directly related to the DyMonD framework, but may still be helpful when running certain workloads on the McGill University nodes.
+These notes are not all directly related to the DyMonD framework, but may still be helpful when running certain workloads on the McGill University nodes.
 
+# Workloads
 ## YCSB Workload
 - Setup on `compute-04`
 - Must always clear Memcache before each run of the workload using the following commands (the IP address corresponds to that of the Memcache and may need to be replaced if the Docker container was restarted):
@@ -69,6 +70,7 @@ These notes are not directly related to the DyMonD framework, but may still be h
 
 To use this mode, `agent_no_model.sh` must be used to compile the agent instead. Also, `controller.py` must be run in TCP mode and with the `-t` flag (and this flag should *only* be used when running the `agent_no_model.cpp` executable).
 
+# Sending Data
 ## Send Data from Controller to Agent
 The only time the controller sends to data to the agent is at the beginning of an application monitoring / capture file reading session. The function used to send data from the controller is `send_mesg()` in `client.py`, however, this function is not called directly from the main controller script, `controller.py`. Instead, it is called indirectly through the `sniff()` function.
 
@@ -90,6 +92,21 @@ To add more data to be sent with each flow:
 To add more data to be sent in general:
 - Controller side: Define new messages in `protos/sniffed_info.proto` and rerun `protos.sh`
 - Agent side: Add appropriate calls to `send_message()` (or a variation of this method) in `agent.cpp`
+
+# Miscellaneous
+- LAN addresses for McGill nodes (the address of the node running the agent should be specified by the controller using the `-H` option in a distributed setup):
+    - `node-02`: 10.0.1.22
+    - `node-ovs`: 10.0.1.36
+- If running agent on `node-02`, make sure to avoid using the conda environment to have the correct dependencies
+    - If command line prompt starts with `(base)`, enter the command `conda deactivate`
+- If running controller on `node-ovs`, make sure to use the conda environment to have the correct to dependencies
+- To monitor packets for a specific interface:
+
+    ```
+    sudo tcpdump -i INTERFACE -w OUTPUT
+    ```
+
+    - If using this command to compare its output with packets detected by the agent, be sure to only allow it to run for the same duration as the agent on the specified network interface.
 
 ## Manually Obtain Interface-IP Pair
 The output values for the `get_mapping.sh` script can be achieved through the following steps:
@@ -126,18 +143,3 @@ The output values for the `get_mapping.sh` script can be achieved through the fo
     [[https://github.com/a-a-lohn/DyMonD/blob/main/images/grab_interface2.png]]
 
     The portion surrounded by the red box corresponds to the name of the network interface for the container.
-
-## Miscellaneous
-- LAN addresses for McGill nodes (the address of the node running the agent should be specified by the controller using the `-H` option in a distributed setup):
-    - `node-02`: 10.0.1.22
-    - `node-ovs`: 10.0.1.36
-- If running agent on `node-02`, make sure to avoid using the conda environment to have the correct dependencies
-    - If command line prompt starts with `(base)`, enter the command `conda deactivate`
-- If running controller on `node-ovs`, make sure to use the conda environment to have the correct to dependencies
-- To monitor packets for a specific interface:
-
-    ```
-    sudo tcpdump -i INTERFACE -w OUTPUT
-    ```
-
-    - If using this command to compare its output with packets detected by the agent, be sure to only allow it to run for the same duration as the agent on the specified network interface.
