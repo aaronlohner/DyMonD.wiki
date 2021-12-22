@@ -61,7 +61,6 @@ This is the main way to run DyMonD. A live application will be monitored by usin
     2. Copy the command output into the `Interfaces.txt` file and replace the existing line that has the same IP address (else add this output to a new line).
 
 3. In the first shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command from the root of the `DyMonD` repository**:
-
     ```
     ./protos.sh
     ```
@@ -79,7 +78,6 @@ This is the main way to run DyMonD. A live application will be monitored by usin
     ```
 
     Subsequently run the agent using the command:
-
     ```
     sudo ./agent
     ```
@@ -110,13 +108,11 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
 1. Follow steps 1 and 2 from the [previous section](Getting-Started#1-Full-Framework-Agent-Controller-Visualization-and-UI).
 
 2. In the *second* shell, compile the agent by running the command from the root of the `DyMonD` repository:
-    
     ```
     ./agent.sh
     ```
 
     Subsequently run the agent using the command:
-
     ```
     sudo ./agent -c
     ```
@@ -125,13 +121,11 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
     - Note that as long as there is traffic in the monitored application while the monitoring process is taking place (see the following step), the workload can be started at any point before the monitoring begins
 
 4. In the *first* shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command from the root of the `DyMonD` repository**:
-
     ```
     ./protos.sh
     ```
 
     In all cases, execute the controller script with:
-
     ```
     python3 controller.py -i IP [-H [HOST] | -l [LOG]] [-t 7-1000] [-o OUTPUT]
     ```
@@ -147,7 +141,6 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
     - `-o`: Name of the output file with an argument of the form `*.json` (defaults to `out.json` if option is not used)
 
     Note: For more details on the available options for the controller, run:
-
     ```
     python3 controller.py -h
     ```
@@ -164,25 +157,21 @@ In this setup, the framework reads packet information from a capture (.pcap) fil
 2. If this is the first time DyMonD is being run, create a folder called `captures` in the root of the repository **on the machine where the agent is to be run.** Ensure that the capture file is located within this folder.
 
 3. In the first shell, compile the agent by running the command:
-    
     ```
     ./agent.sh
     ```
 
     Subsequently run the agent using the command:
-
     ```
     sudo ./agent -c
     ```
 
 4. In the second shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command**:
-
     ```
     ./protos.sh
     ```
 
     In all cases, execute the controller script with:
-
     ```
     python3 controller.py -f FILE [-H [HOST] | -l [LOG]] [-t 7-1000] [-o OUTPUT]
     ```
@@ -198,7 +187,6 @@ In this setup, the framework reads packet information from a capture (.pcap) fil
     - `-o`: Indicate a specific name of the output file with an argument of the form `*.json` (defaults to `out.json` if option is not used)
 
     Note: For more details on the available optional arguments for the controller, run:
-
     ```
     python3 controller.py -h
     ```
@@ -211,13 +199,11 @@ In this setup, the framework reads packet information from a capture (.pcap) fil
 The standalone setup runs the agent on its own. It does not produce a JSON file that can be used for the visualization tool to generate a call graph. In standalone, it is still possible to capture from either a live application or a file. However, without the controller, the agent will only monitor network traffic on a single component during live application capture.
 
 To run DyMonD in the standalone setup, compile the agent with:
-
 ```
 ./agent.sh
 ```
 
 For subsequent runs of the agent, if no changes are made to the source code and no recompilation is needed, the agent can be run using the command:
-
 ```
 sudo ./agent (-f FILE | -i IP)
 ```

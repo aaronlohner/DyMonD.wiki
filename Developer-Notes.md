@@ -1,8 +1,8 @@
-These notes are not all directly related to the DyMonD framework, but may still be helpful when running certain workloads on the McGill University nodes.
+These notes are not all directly related to the DyMonD framework, but may still be helpful when running certain workloads on the McGill University nodes in the `bmj-cluster`.
 
 # Workloads
 ## YCSB Workload
-- Setup on `compute-04`
+- Existing setup on `compute-04`
 - Must always clear Memcache before each run of the workload using the following commands (the IP address corresponds to that of the Memcache and may need to be replaced if the Docker container was restarted):
 
     ```
@@ -20,13 +20,11 @@ These notes are not all directly related to the DyMonD framework, but may still 
     ```
 
 ## TeaStore Workload
-- Setup on `node-02`
+- Existing setup on `node-02`
 - Command to install workload:
-
     ```
     sudo docker-compose -f ./docker-compose_default.yaml up -d
     ```
-
 - Use two shells to run the workload, one for the load generator and one for the director
     - In first shell, enter the Docker container and run the load generator:
         
@@ -46,9 +44,10 @@ These notes are not all directly related to the DyMonD framework, but may still 
         - The workload files (`low.csv`, `low2.csv`, and `increasingMedIntensity.csv`) could be found in `/home/alohne/` on `node-02`
             - Running `low2.csv` is equivalent to running `low.csv` twice
         - The IP address in `teastore_browse.lua` should correspond to that of the Docker container for the webui
+    
 
 ## SockShop Workload
-- Setup on `node-02`
+- Existing setup on `node-02`
 - To start up workload containers:
     
     ```
@@ -61,9 +60,9 @@ These notes are not all directly related to the DyMonD framework, but may still 
     sudo docker run --net=host weaveworksdemos/load-test -h localhost -r 10000 -c 2
     ```
 
-    - `-r`: specify number of requests (increase this value to increase workload runtime)
-    - `-c`: specify number of clients to be spawned (decrease this value to increase workload runtime)
-    - Specifying `-r 10000 -c 2` will cause the workload to run for approximately two minutes
+    - `-r`: Specify number of requests (increase this value to increase workload runtime)
+    - `-c`: Specify number of clients to be spawned (decrease this value to increase workload runtime)
+    - Note: Specifying `-r 10000 -c 2` will cause the workload to run for approximately two minutes
 
 ## `agent_no_model.cpp`
 `agent_no_model.cpp` sends a string to the controller over TCP (in addition to the regular flow information). The string is written to a file called `model_string.txt` in the `logs` folder by the controller. If sniffing a live application, the file will separate the strings obtained from each component with newlines and the words "Next flow".
@@ -74,19 +73,19 @@ To use this mode, `agent_no_model.sh` must be used to compile the agent instead.
 ## Send Data from Controller to Agent
 The only time the controller sends to data to the agent is at the beginning of an application monitoring / capture file reading session. The function used to send data from the controller is `send_mesg()` in `client.py`, however, this function is not called directly from the main controller script, `controller.py`. Instead, it is called indirectly through the `sniff()` function.
 
-On the agent side, each piece of data sent using `send_mesg` is received indivually with a call to `receive_message()` made in the `agent.cpp` script.
+On the agent side, each piece of data sent using `send_mesg()` is received indivually with a call to `receive_message()` made in the `agent.cpp` script.
 
-To add more data to be sent at the beginning of each call to agent:
+To add more data to be sent at the beginning of each call to the agent:
 - Controller side: Make more calls to `send_mesg()` in the `sniff()` function
 - Agent side: Accept the new data with more calls to `receive_message()` in the `agent.cpp` script
 
 ## Send Data from Agent to Controller
-The agent sends data to the controller when the specified time for it to monitor an application component or to read a capture file is up. When this occurs, the main agent script, `agent.cpp`, iterates through `flowarray`, an iterable global variable of type `vector<struct flow*>` that stores all the flow information from the previous monitoring session. On each iteration, the method `add_to_flow_array()` from `server.cpp` is called. This method makes use of three global variables to send bytestrings of limit size (1380 bytes). It ultimately appends all the fields of a `struct flow*` object to the string `flow_string`. When the method is called again on a new `struct flow*`, it will continue to append its fields to the same string (`flow_string`) unless it exceeds the byte size limit. In this case, the previously saved flows will be sent to the controller using `send_message()`, and the new flow will be appended to a new, empty string. Once the agent has iterated through all the flows in `flowarray`, any remaining flows that have not been sent to the controller are then sent with one last call to `send_message()` from the `agent.cpp` script.
+The agent sends data to the controller when the specified time for it to monitor an application component or to read a capture file is up. When this occurs, the main agent script, `agent.cpp`, iterates through `flowarray`, an iterable global variable of type `vector<struct flow*>` that stores all the flow information from the completed monitoring session. On each iteration, the method `add_to_flow_array()` from `server.cpp` is called. One call to this method makes use of three global variables to send bytestrings of limit size (1380 bytes). It ultimately appends all the fields of a `struct flow*` object to the string `flow_string`. When the method is called again on a new `struct flow*`, it will continue to append its fields to the same string (`flow_string`) unless it exceeds the byte size limit. In this case, the flows from previous calls to the method will be sent to the controller by calling `send_message()` from inside `add_to_flow_array()`. The new flow will be appended to the now-emptied string `flow_string`. Once the agent has iterated through all the flows in `flowarray`, any remaining flows that have not yet been sent to the controller are then sent with one last call to `send_message()` directly from the `agent.cpp` script.
 
 On the controller side, each bytestring is received individually using the `recv_message()` function defined in `client.py`. The function expects the bytestring to follow a specified format, with its length in the first four bytes followed by a series of flows, with one flow per line. In order to store the incoming flows, the Flow and FlowArray datatypes are used. A Flow is created by passing the values stored in a line of the bytestring as its parameters, and it is then appended to a FlowArray. The Flow and FlowArray data structures are generated with Protobuf. They are first defined in `protos/sniffed_info.proto` and then created in Python by running the `protos.sh` script.
 
 To add more data to be sent with each flow:
-- Controller side: Update definition of Flow in `protos/sniffed_info.proto` and rerun `protos.sh`
+- Controller side: Update definition of `Flow` in `protos/sniffed_info.proto` and rerun `protos.sh`
 - Agent side: Add more data to `flow_string` in `server.cpp`
 
 To add more data to be sent in general:
