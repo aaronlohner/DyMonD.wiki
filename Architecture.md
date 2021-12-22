@@ -19,10 +19,10 @@ Note that the user-specified time, which is not used by the controller and is se
 
 The UI and the visualization tool are hosted on the user's local machine, while the agent and controller may be on different machines. The agent resides on the same machine as the interfaces dictionary file (`Interfaces.csv`) as well as the software switch connecting the components of the monitored application.
 
-The user begins by entering the required information in the UI. The information is then sent to the controller over TCP. The controller passes on the name of the user-entered IP address and monitoring time to the agent, which network interface corresponds to this IP and future IPs using a dictionary. Once the network interface is determined, the agent monitors application traffic on that interface and subsequently produces the communication flows. The flows are sent over TCP to the controller, where they are stored as repeated Protobuf messages and are used to determine the IP address of the next application component to monitor. This back and forth process between the controller and agent will continue until no new components are detected by the controller's next hop extractor. At this point, the controller uses its call graph producer to create a JSON object that is sent back to the user's local machine over TCP. The user then opens the JSON local JSON file using the WebVOWL visualization tool, which generates the call graph.
+The user begins by entering the required information in the UI. The information is then sent to the controller over TCP. The controller passes on the name of the user-entered IP address and monitoring time to the agent, which determines the network interface corresponding to this IP and future IPs using a dictionary. Once the network interface is determined, the agent monitors application traffic on that interface and subsequently produces the communication flows. The flows are sent over TCP to the controller, where they are stored as repeated Protobuf messages and are used to determine the IP address of the next application component to monitor. This back and forth process between the controller and agent continues until no new components are detected by the controller's next hop extractor. At this point, the controller uses its call graph producer to create a JSON object that is sent to the user's local machine over TCP. The user then opens the JSON file locally file using the WebVOWL visualization tool, which generates the call graph.
 
 ## 2: Command-line
-### Diagram for using DyMonD framework from command line
+### Diagram for Using DyMonD Framework from Command Line
 
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/component2.png]]
 
@@ -53,10 +53,10 @@ Note that the user-specified time as well as required/provided interfaces relati
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/agent2.2.png]]
 
 #### Explanation
-Setup 2.2 is essentially a simplified version of setup 2.1. After the agent receives the name of the capture file from the controller, the agent simply reads the capture file and sends back the communication flows. Since no application is being monitored, the interfaces dictionary is not necessary. For the same reason, the controller does not use its next hop extractor, rather it produces the call graph file immediately after receiving the communication flows from the agent.
+Setup 2.2 is essentially a simplified version of setup 2.1. After the agent receives the name of the capture file from the controller, the agent simply reads the capture file and sends back the communication flows. The capture file must reside on the same machine as the agent. Since no application is being monitored, the interfaces dictionary is not necessary. For the same reason, the controller does not use its next hop extractor. Instead, it produces the call graph file immediately after receiving the communication flows from the agent.
 
 ## 3: Standalone
-### Diagram for using DyMonD framework in standalone setup
+### Diagram for Using DyMonD Framework in Standalone Setup
 
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/agent3.png]]
 
