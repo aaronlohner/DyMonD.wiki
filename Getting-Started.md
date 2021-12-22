@@ -43,7 +43,7 @@ The DyMonD framework can be run in three different ways, depending on which of i
 # Setup Modes
 The DyMonD framework can be set up in three ways, each making use of a different set of the framework's components. For the setups that monitor a live application, the monitored application is assumed to be distributed over several Docker containers. (An) additional container(s) is/are typically used to run a workload so that the application has internal traffic to be detected by DyMonD. Applications that have been tested with the DyMonD framework include the [YCSB](https://github.com/brianfrankcooper/YCSB/wiki) tool, the [TeaStore](https://github.com/DescartesResearch/TeaStore/wiki) microservice, and the [Sock Shop](https://microservices-demo.github.io/docs/index.html) microservice. To read more about the setups for these different third-party applications and workloads, visit their respective website and see the [Workloads](Developer-Notes#Workloads) section in the [Developer Notes](Developer-Notes).
 
-In all setups listed below, to run DyMonD with the agent and controller on separate machines, make note of the **boldface text** in the steps.
+In all setups listed below, to run DyMonD with the agent and controller on separate machines, make note of the **boldface text** in the steps. Also note that all Bash scripts, which are found in the `scripts` folder, should be executed from the **root** of the repository.
 
 ## 1: Full Framework (Agent, Controller, Visualization, and UI)
 This is the main way to run DyMonD. A live application will be monitored by using all four of the framework's components.
@@ -54,7 +54,7 @@ This is the main way to run DyMonD. A live application will be monitored by usin
 
     1. Run the command:
         ```
-        ./get_mapping CONTAINER_NAME
+        ./scripts/get_mapping CONTAINER_NAME
         ```
         `CONTAINER_NAME` should be replaced accordingly. The format for the output of this command is `INTERFACE IP`.
 
@@ -62,7 +62,7 @@ This is the main way to run DyMonD. A live application will be monitored by usin
 
 3. In the first shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command from the root of the `DyMonD` repository**:
     ```
-    ./protos.sh
+    ./scripts/protos.sh
     ```
 
     In all cases, start up the controller by running the following command from the root of the `DyMonD` repository:
@@ -74,12 +74,12 @@ This is the main way to run DyMonD. A live application will be monitored by usin
 
 4. In the second shell, compile the agent by running the following command from the root of the `DyMonD` repository:
     ```
-    ./agent.sh
+    ./scripts/agent.sh
     ```
 
     Subsequently run the agent using the command:
     ```
-    sudo ./agent
+    sudo ./scripts/agent
     ```
 
 5. On the local machine, start up the UI by running the following command from the root of the `DyMonD-local` repository:
@@ -109,12 +109,12 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
 
 2. In the *second* shell, compile the agent by running the command from the root of the `DyMonD` repository:
     ```
-    ./agent.sh
+    ./scripts/agent.sh
     ```
 
     Subsequently run the agent using the command:
     ```
-    sudo ./agent -c
+    sudo ./scripts/agent -c
     ```
 
 3. If using a workload to generate artificial traffic for the monitored application, start up the workload now.
@@ -122,7 +122,7 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
 
 4. In the *first* shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command from the root of the `DyMonD` repository**:
     ```
-    ./protos.sh
+    ./scripts/protos.sh
     ```
 
     In all cases, execute the controller script with:
@@ -158,17 +158,17 @@ In this setup, the framework reads packet information from a capture (.pcap) fil
 
 3. In the first shell, compile the agent by running the command:
     ```
-    ./agent.sh
+    ./scripts/agent.sh
     ```
 
     Subsequently run the agent using the command:
     ```
-    sudo ./agent -c
+    sudo ./scripts/agent -c
     ```
 
 4. In the second shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command**:
     ```
-    ./protos.sh
+    ./scripts/protos.sh
     ```
 
     In all cases, execute the controller script with:
@@ -200,12 +200,12 @@ The standalone setup runs the agent on its own. It does not produce a JSON file 
 
 To run DyMonD in the standalone setup, compile the agent with:
 ```
-./agent.sh
+./scripts/agent.sh
 ```
 
 For subsequent runs of the agent, if no changes are made to the source code and no recompilation is needed, the agent can be run using the command:
 ```
-sudo ./agent (-f FILE | -i IP)
+sudo ./scripts/agent (-f FILE | -i IP)
 ```
 
 If capturing from a file, replace `FILE` with the name of the capture file, including the file extension.
