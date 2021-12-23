@@ -79,7 +79,7 @@ This is the main way to run DyMonD. A live application will be monitored by usin
 
     Subsequently run the agent using the command:
     ```
-    sudo ./scripts/agent
+    sudo ./agent
     ```
 
 5. On the local machine, start up the UI by running the following command from the root of the `DyMonD-local` repository:
@@ -92,7 +92,7 @@ This is the main way to run DyMonD. A live application will be monitored by usin
 
 7. Enter the required information in the UI to start the monitoring process.
     - **Starting IP address:** The IP address of the first component in the application to be monitored
-    - **Time (seconds):** The number of seconds that the agent will spend monitoring each component of the application (must enter a value from 7 to 1,000, default is 8)
+    - **Time (seconds):** The number of seconds that the agent will spend monitoring each component of the application (must enter a value from 7 to 1,000, else uses 8 seconds)
     - **Name of output file:** The name of the JSON file that will contain the data needed to visualize the call graph of the monitored application
 
 8. Once the monitoring process is complete, in the menu on the bottom of the newly opened tab, click `Ontology` > `Select ontology file` and open the newly generated JSON file (with the name as specified in step 5) under `DyMonD-local/json`.
@@ -114,7 +114,7 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
 
     Subsequently run the agent using the command:
     ```
-    sudo ./scripts/agent -c
+    sudo ./agent
     ```
 
 3. If using a workload to generate artificial traffic for the monitored application, start up the workload now.
@@ -136,7 +136,7 @@ The instructions in this section indicate how to run DyMonD while monitoring an 
     
     - `-l`: If running in log mode as opposed to TCP mode (read more about the difference in this [note](Architecture#A-Note-about-Sending-Flows-TCP-vs-Logging)), use the `-l` flag and optionally specify the name of the log file (uses `log.txt` if no argument is specified)
     
-    - `-t`: The number of seconds that the agent will spend monitoring each component of the application (must enter a value from 7 to 1,000, default is 8)
+    - `-t`: The number of seconds that the agent will spend monitoring each component of the application (must enter a value from 7 to 1,000, else uses 8 seconds)
 
     - `-o`: Name of the output file with an argument of the form `*.json` (defaults to `out.json` if option is not used)
 
@@ -163,7 +163,7 @@ In this setup, the framework reads packet information from a capture (.pcap) fil
 
     Subsequently run the agent using the command:
     ```
-    sudo ./scripts/agent -c
+    sudo ./agent
     ```
 
 4. In the second shell, **if this is the first time DyMonD is being run and a distributed setup is being used, first run the following command**:
