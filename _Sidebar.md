@@ -15,9 +15,8 @@
         2. [File](Architecture#2.2-Capture-from-File)
     3. [Standalone](Architecture#Standalone)
 3. **[Developer Notes](Developer-Notes)**
-    1. [Workloads](Developer-Notes#Workloads)
-    2. [Sending Data](Developer-Notes#Sending-Data)
-    3. [Miscellaneous](Developer-Notes#Miscellaneous)
+    1. [Sending Data](Developer-Notes#Sending-Data)
+    2. [Miscellaneous](Developer-Notes#Miscellaneous)
 4. **[Issues and Exensions](Known-Issues-and-Possible-Extensions)**
     1. [Known Issues](Known-Issues-and-Future-Improvements#Known-Issues)
     2. [Possible Extensions](Known-Issues-and-Future-Improvements#Possible-Extensions)
