@@ -33,7 +33,7 @@ Traceback (most recent call last):
 UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 1154: invalid start byte
 ```
 
-If this error occurs when using the standard agent, it can be fixed by modifying the line which includes the comment "MAY NEED TO MODIFY IF EXPERIENCING DECODE ERRORS" in the function `recv_message()` in `client.py`. If the line to be modified was originally commented out, uncommented it, else vice versa. If the issue persists, alter the sleep time without exceeding 0.02 seconds (beyond which the time it takes to receive incoming messages becomes too long).
+This error can be fixed by modifying the line which includes the comment "MAY NEED TO MODIFY IF EXPERIENCING DECODE ERRORS" in the function `recv_message()` in `client.py`. If the line to be modified was originally commented out, uncommented it, else vice versa. If the issue persists, alter the sleep time without exceeding 0.02 seconds (beyond which the time it takes to receive incoming messages becomes too long).
 
 # Possible Extensions
 ### Multiple Agents on Distributed Application
