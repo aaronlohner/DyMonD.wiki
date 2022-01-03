@@ -34,9 +34,8 @@ The DyMonD framework can be run in three different ways, depending on which of i
 - Clone source repository onto local machine
 - `ui_server.py` modifications (only needed if running setup 1 which uses UI, as described below):
     - Default OS is Windows. To run on macOS or Linux, `chrome_path` on line 9 of `ui_server.py` must be modified accordingly
-    - Value of `host` in `payload` dictionary (line 28) corresponds to address of machine hosting the agent
-        - Note that the agent host address is forwarded directly to the agent from the controller
-    - URL in GET request `r` (line 32) requires address and port destination of machine hosting the controller
+    - Value of `host` in `payload` dictionary (line 32) corresponds to address of machine hosting the agent, which is needed by the controller
+    - URL in GET request `r` (line 38) requires address and port destination of machine hosting the controller
 - Python dependencies (for UI only):
     - `flask`
     - `waitress`
