@@ -18,5 +18,5 @@
     1. [Sending Data](Developer-Notes#Sending-Data)
     2. [Miscellaneous](Developer-Notes#Miscellaneous)
 4. **[Issues and Exensions](Known-Issues-and-Possible-Extensions)**
-    1. [Known Issues](Known-Issues-and-Future-Improvements#Known-Issues)
-    2. [Possible Extensions](Known-Issues-and-Future-Improvements#Possible-Extensions)
+    1. [Known Issues](Known-Issues-and-Possible-Extensions#Known-Issues)
+    2. [Possible Extensions](Known-Issues-and-Possible-Extensions#Possible-Extensions)
