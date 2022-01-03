@@ -31,7 +31,7 @@ To add more data to be sent with each flow:
 - Controller side: Update definition of `Flow` in `protos/sniffed_info.proto`, rerun `protos.sh`, and assign new fields in the `recv_message()` function of `client.py`
 - Agent side: Add more data to `flow_string` in `server.cpp`
 
-The agent only expects to receive flow messages from the controller. To add more data to be sent in general (i.e. not just flow messages), similar but new functions would have to be defined for both the agent and the controller.
+The controller only expects to receive flow messages from the agent. To add more data to be sent in general (i.e. not just flow messages), similar but new functions would have to be defined for both the agent and the controller.
 - Controller side:
     - Define new messages in `protos/sniffed_info.proto` and rerun `protos.sh`
     - Import the newly defined message objects into the `client.py` script (see around line 4)
@@ -53,7 +53,7 @@ Here is how we would add the string `"hello world!"` to a flow message and send 
     - Replace the line `flow_last.append(to_string(RST)).append("\n");` with `flow_last.append(to_string(RST)).append(" ");` in `add_to_flow_array()`
     - Add the following line immediately above `flow_string.append(flow_last);` in `add_to_flow_array()`:
         ```cpp
-        flow_last.append("hello world!");
+        flow_last.append("hello world!").append("\n");
         ```
 
 # Miscellaneous

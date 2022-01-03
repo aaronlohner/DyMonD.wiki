@@ -37,7 +37,7 @@ This error can be fixed by modifying the line which includes the comment "MAY NE
 
 # Possible Extensions
 ### Multiple Agents on Distributed Application
-Instead of a single agent sniffing all the components of an application all on a single machine, multiple agents could to monitor components of an application in parallel and in a distributed setting. The controller can be multithreaded to be able to collect flows and be in constant communication with the agents.
+Instead of a single agent sniffing all the components of an application all on a single machine, multiple agents could to monitor components of an application in parallel and in a distributed setting. The controller can be multithreaded to be able to collect flows and be in constant communication with the agents. This would also eliminate the need to specify the agent host in the `ui_server.py` script: instead, the controller would automatically discover the various agents monitoring the application components. 
 
 ### Replace Interface Dictionary with Flow Detector Module
 The controller relies on a user-defined text file that is used to create a dictionary for mapping network interfaces to IP addresses. This can be replaced with a flow detector module, which obtains the network interface of a component from its IP address. The network interface is necessary for the agent to monitor a component in the application.
