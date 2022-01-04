@@ -40,14 +40,14 @@ The controller only expects to receive flow messages from the agent. To add more
 
 ### Example: Agent to Controller
 Here is how we would add the string `"hello world!"` to a flow message and send it from agent to controller.
-- Add the following line at the end of the `Flow` message in `sniffed_info.proto`:
+- Add the following line at the end of the Protobuf `Flow` message in `sniffed_info.proto`:
     ```
-    string hello_world = 9; // (assuming the last attribute in the message is assigned to the value 8)
+    string hello_world = X; // (where X is equal to the value assigned to the last attribute in this message plus one)
     ```
 - Run the command `./protos.sh` to recompile the definition for Flow objects in Python
 - Add the following line to the `recv_message` function in `client.py` immediately above `msg.flows.append(flow)`:
     ```python
-    flow.hello_world = line([8])
+    flow.hello_world = line([X-1]) # (where X is the same variable used above in sniffed_info.proto)
     ```
 - `server.cpp`:
     - Replace the line `flow_last.append(to_string(RST)).append("\n");` with `flow_last.append(to_string(RST)).append(" ");` in `add_to_flow_array()`
