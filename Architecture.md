@@ -21,7 +21,7 @@ The UI and the visualization tool are hosted on the user's local machine, while 
 
 The user begins by entering the required information in the UI. The information is then sent to the controller over TCP. The controller passes on the name of the user-entered IP address and the monitoring time to the agent, which determines the network interface corresponding to this IP and future IPs using a dictionary. Once the network interface is determined, the agent monitors application traffic on that interface using its *packet capture* module. The aggregated communication flows are then produced and sent to the *service detector*, where they are updated to include the service type of each flow as well as an indicator of whether it is a client or server, as predicted by a pre-trained deep learning model. The flows subsequently pass through the *performance analyzer*, where performance measures such as throughput and response time are procuced for each detected service. They are then sent over TCP to the controller, where they are used to determine the IP address of the next application component for the agent to monitor. This back and forth process between the controller and agent continues until no new components are detected by the controller's next hop extractor. At this point, the controller uses its call graph producer to create a JSON object that is sent to the user's local machine over TCP. The user then opens the JSON file locally file using the WebVOWL visualization tool, which displays the call graph.
 
-## 2: Command-line
+## 2: Command Line
 ### Diagram for Using DyMonD Framework from Command Line
 
 [[https://github.com/a-a-lohn/DyMonD/blob/main/images/component2.png]]
